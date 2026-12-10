@@ -18,6 +18,7 @@
 		42BDCEB44E7A834EDA527DED /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EE15EE6C0EE6AEDC4ABDFB7 /* RootView.swift */; };
 		476221ACC94828C0CE5CBF00 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F70033FF609E5E3071FB23D /* SettingsView.swift */; };
 		4BA8D6B511CDB6A4BD14824D /* WelcomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB8C7DDC461E1C364DA7DEBE /* WelcomeView.swift */; };
+		4E4F67B16DA6C0F48E3BDEFD /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9747D040EE1FC4B8AFEB0186 /* Theme.swift */; };
 		51A330037EA2312543F2B080 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0B9DA3C3EC3E702EB704B4F /* AppStore.swift */; };
 		5FE741148268A9BF0D823DC6 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5972B70F7C0F6FB0609CF297 /* PrivacyInfo.xcprivacy */; };
 		613C7400C5360392184B6B6E /* terms-zh-CN.txt in Resources */ = {isa = PBXBuildFile; fileRef = 4AACC9340C6ED5D4CFAC81A2 /* terms-zh-CN.txt */; };
@@ -53,6 +54,7 @@
 		8F70033FF609E5E3071FB23D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		935181ADBB8D3CC1F41B7082 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
 		94DD6D4A684C435056F782AD /* L10n.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = L10n.swift; sourceTree = "<group>"; };
+		9747D040EE1FC4B8AFEB0186 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		9A3DEDD6656DB76ABEBA3609 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9E0F101A6B78539DF42E3704 /* CheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckIn.swift; sourceTree = "<group>"; };
 		AC837F099FF9C783B0678A33 /* privacy-ko.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "privacy-ko.txt"; sourceTree = "<group>"; };
@@ -73,6 +75,7 @@
 				0EE15EE6C0EE6AEDC4ABDFB7 /* RootView.swift */,
 				8F70033FF609E5E3071FB23D /* SettingsView.swift */,
 				2A412CC8C5594F315745E856 /* SupportViews.swift */,
+				9747D040EE1FC4B8AFEB0186 /* Theme.swift */,
 				DB8C7DDC461E1C364DA7DEBE /* WelcomeView.swift */,
 			);
 			path = Views;
@@ -249,6 +252,7 @@
 				476221ACC94828C0CE5CBF00 /* SettingsView.swift in Sources */,
 				3D42D49A12BC4D826EF8B6C1 /* SupportViews.swift in Sources */,
 				BAA68FE8BA3CA315FB4A7E40 /* SweetTalkApp.swift in Sources */,
+				4E4F67B16DA6C0F48E3BDEFD /* Theme.swift in Sources */,
 				4BA8D6B511CDB6A4BD14824D /* WelcomeView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

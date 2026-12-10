@@ -52,6 +52,7 @@ struct PracticeView: View {
                     }
                 }
             }
+            .skyBackground()
             .navigationTitle(L("연습"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

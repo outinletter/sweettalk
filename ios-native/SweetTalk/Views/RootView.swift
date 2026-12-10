@@ -21,13 +21,14 @@ struct RootView: View {
                         }
                 }
             }
+            .skyBackground()
             .navigationTitle(L("연인 목록"))
             .overlay {
                 if store.personas.isEmpty {
                     ContentUnavailableView {
                         Label(L("아직 만든 연인이 없어요"), systemImage: "heart")
                     } actions: {
-                        Button(L("새 연인 추가")) { showEditor = true }.buttonStyle(.borderedProminent)
+                        Button(L("새 연인 추가")) { showEditor = true }.buttonStyle(.borderedProminent).tint(Color("Teal"))
                     }
                 }
             }
@@ -53,6 +54,7 @@ struct RootView: View {
                 ChatView(personaID: id).id(id)
             } else {
                 ContentUnavailableView(L("대화할 연인을 선택하세요"), systemImage: "bubble.left.and.bubble.right")
+                    .background { SkyBackground() }
             }
         }
         .sheet(isPresented: $showEditor) {
@@ -73,14 +75,15 @@ struct RootView: View {
 
 struct Avatar: View {
     var name: String
+    var color: Color
     @ScaledMetric private var size = 44.0
 
     var body: some View {
         Text(name.prefix(1))
             .font(.headline)
-            .foregroundStyle(.tint)
+            .foregroundStyle(.primary)
             .frame(width: size, height: size)
-            .background(.tint.opacity(0.15), in: .circle)
+            .background(color.opacity(0.35), in: .circle)
             .accessibilityHidden(true)
     }
 }
@@ -90,7 +93,7 @@ private struct PersonaRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Avatar(name: persona.name)
+            Avatar(name: persona.name, color: Color(persona.gender == "여자친구" ? "Sunny" : "Teal"))
             VStack(alignment: .leading, spacing: 2) {
                 Text("\(persona.name) · AI").font(.headline)
                 Text(persona.messages.last?.text ?? L("대화 없음"))

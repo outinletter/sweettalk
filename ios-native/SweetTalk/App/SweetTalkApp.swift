@@ -39,6 +39,7 @@ struct SweetTalkApp: App {
                 }
             }
             .environment(store)
+            .environment(\.locale, AppLanguage.current.locale)
             .onAppear {
                 delegate.onOpen = { store.receiveCheckIn(open: $0) }
                 store.receiveCheckIn()

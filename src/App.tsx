@@ -49,7 +49,7 @@ const STORAGE_KEY = "personas_v1";
 const CONSENT_KEY = "consent_v3";
 const PRIVACY_URL = "/privacy.html";
 const TERMS_URL = "/terms.html";
-const SUPPORT_EMAIL = "outintube@gmail.com";
+const SUPPORT_EMAIL = "outinaddvalue@gmail.com";
 const LAST_SCREEN_KEY = "last_screen_v1";
 const LAST_EXPORT_KEY = "last_export_v1";
 const DAILY_COUNT_KEY = "daily_msg_count_v1";
@@ -136,8 +136,8 @@ async function cacheGet(k: string): Promise<TransResult|null> {
 }
 function cacheSet(k: string, v: TransResult): void { storageSet(k,JSON.stringify(v),true).catch(()=>{}); }
 
-// ── DeepSeek API — Cloudflare Worker 프록시 호출 ──
-function callDeepseek(system: string, msgs: ClaudeMsg[]): Promise<string> {
+// ── Cloudflare Workers AI — Pages 함수 호출 ──
+function callAI(system: string, msgs: ClaudeMsg[]): Promise<string> {
   const recent = msgs.slice(-59);
   const history = recent.slice(0, -1).map(m => ({
     role: m.role === "assistant" ? "assistant" : "user",
@@ -145,7 +145,6 @@ function callDeepseek(system: string, msgs: ClaudeMsg[]): Promise<string> {
   }));
   const lastMsg = recent[recent.length - 1];
   const body = {
-    model: "deepseek-chat",
     messages: [
       { role: "system", content: system },
       ...history,
@@ -231,7 +230,7 @@ Output ONLY this exact JSON format with no extra text, no markdown, no code bloc
 Text: ${text}`;
 
   try {
-    const raw = await callDeepseek(
+    const raw = await callAI(
       `You are a ${languageName()}-${translationLanguage()} translator. Output only valid JSON. No explanation, no markdown.`,
       [{role:"user", content:prompt}]
     );
@@ -368,7 +367,7 @@ function ConsentGate({onAgree}:{onAgree:()=>void}) {
       <Blobs/>
       <div style={{...glass,position:"relative",zIndex:1,borderRadius:20,padding:28,width:"100%",maxWidth:380}}>
         <div style={{fontWeight:700,fontSize:17,color:"#1a1a3e",marginBottom:14}}>{t("시작하기 전에 확인해주세요")}</div>
-        <div style={{fontSize:13,color:"#4a4a6a",lineHeight:1.8,marginBottom:20}}>{t("SweetTalk의 대화 상대는 AI가 생성한 가상의 캐릭터이며, 실제 인간관계를 대체하지 않습니다.")}<br/>{t("본 서비스는 만 18세 이상만 이용할 수 있습니다.")}<br/>{t("AI 응답과 번역을 위해 대화 내용과 캐릭터 설정이 Cloudflare를 통해 DeepSeek에 전송됩니다. 입력한 위치는 날씨 조회를 위해 wttr.in에, 대화 맥락을 위해 DeepSeek에 전송됩니다. 민감한 개인정보는 입력하지 마세요.")}</div>
+        <div style={{fontSize:13,color:"#4a4a6a",lineHeight:1.8,marginBottom:20}}>{t("SweetTalk의 대화 상대는 AI가 생성한 가상의 캐릭터이며, 실제 인간관계를 대체하지 않습니다.")}<br/>{t("본 서비스는 만 18세 이상만 이용할 수 있습니다.")}<br/>{t("AI 응답과 번역을 위해 대화 내용과 캐릭터 설정이 Cloudflare Workers AI에 전송됩니다. 입력한 위치는 날씨 조회를 위해 wttr.in에, 대화 맥락을 위해 Cloudflare Workers AI에 전송됩니다. 민감한 개인정보는 입력하지 마세요.")}</div>
         <div style={{fontSize:13,marginBottom:16}}>
           <a href={PRIVACY_URL}>{t("개인정보 처리방침")}</a>
           {" · "}<a href={TERMS_URL}>{t("이용약관")}</a>
@@ -752,7 +751,7 @@ function Chat({persona,onBack,updatePersona,onRevokeConsent}:{persona:Persona;on
     const replyLocation = locationRef.current;
     return fetchWeather(replyLocation).then(latestWeather => {
       if (locationRef.current === replyLocation) { weatherRef.current = latestWeather; setWeather(latestWeather); }
-      return callDeepseek(buildSystem(p, replyLocation, latestWeather),history);
+      return callAI(buildSystem(p, replyLocation, latestWeather),history);
     })
       .then(raw=>{
         const reply=raw.trim();
@@ -789,7 +788,7 @@ function Chat({persona,onBack,updatePersona,onRevokeConsent}:{persona:Persona;on
           }
         }
 
-        callDeepseek(buildSystem(persona, loc, w),[{role:"user",content:`Introduce yourself briefly in ${languageName()}.`}])
+        callAI(buildSystem(persona, loc, w),[{role:"user",content:`Introduce yourself briefly in ${languageName()}.`}])
           .then(raw=>{
             const reply=raw.trim(); if(!reply){setAiLoading(false);return;}
             return translateWithAlts(reply).then(trans=>{

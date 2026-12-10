@@ -1,6 +1,6 @@
 SweetTalk Terms of Use
 
-Effective: October 15, 2026. Contact: outintube@gmail.com
+Effective: October 15, 2026. Contact: outinaddvalue@gmail.com
 
 For users aged 18 or older. Guardian consent is required for minors where applicable. Characters are fictional adults aged 18+. The app offers non-explicit romantic conversation and language practice. It is not a real person, therapist or emergency service.
 

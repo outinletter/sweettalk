@@ -32,11 +32,9 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    Button(L("언어"), systemImage: "globe") {
-                        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
-                    }
+                    LanguagePicker()
                 } footer: {
-                    Text(L("iOS 설정에서 앱 언어를 바꾸면 대화 언어도 함께 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다."))
+                    Text(L("선택한 언어로 화면과 대화가 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다."))
                 }
                 if store.consented {
                     chatSections
@@ -58,6 +56,7 @@ struct SettingsView: View {
                         }
                 }
             }
+            .skyBackground()
             .navigationTitle(L("환경설정"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -134,7 +133,7 @@ struct SettingsView: View {
                 }
         } footer: {
             Text(L("대화는 이 기기에만 저장돼요. 앱 삭제·기기 변경 전에 백업 내보내기로 저장해두세요.")
-                 + (lastExport > 0 ? "\n\(L("마지막 백업")): \(Date(timeIntervalSince1970: lastExport).formatted(date: .abbreviated, time: .shortened))" : ""))
+                 + (lastExport > 0 ? "\n\(L("마지막 백업")): \(Date(timeIntervalSince1970: lastExport).formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(AppLanguage.current.locale)))" : ""))
         }
     }
 

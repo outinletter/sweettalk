@@ -154,10 +154,10 @@
     "このサービスは18歳以上が対象です。",
     "本服务仅限18岁及以上使用。"
   ],
-  "AI 응답과 번역을 위해 대화 내용과 캐릭터 설정이 Cloudflare를 통해 DeepSeek에 전송됩니다. 입력한 위치는 날씨 조회를 위해 wttr.in에, 대화 맥락을 위해 DeepSeek에 전송됩니다. 민감한 개인정보는 입력하지 마세요.": [
-    "Messages, character settings and AI replies are sent through Cloudflare to DeepSeek for generation, translation and safety checks. If weather is enabled, the entered location is sent to wttr.in and DeepSeek. Do not enter sensitive personal data.",
-    "応答・翻訳・安全検査のため、会話・キャラクター設定・AI応答がCloudflare経由でDeepSeekに送信されます。天気を有効にした場合、入力した地域がwttr.inとDeepSeekに送信されます。機密情報を入力しないでください。",
-    "对话、角色设置和AI回复通过Cloudflare发送至DeepSeek，用于生成、翻译和安全检查。启用天气后，输入的地区会发送至wttr.in和DeepSeek。请勿输入敏感个人信息。"
+  "AI 응답과 번역을 위해 대화 내용과 캐릭터 설정이 Cloudflare Workers AI에 전송됩니다. 입력한 위치는 날씨 조회를 위해 wttr.in에, 대화 맥락을 위해 Cloudflare Workers AI에 전송됩니다. 민감한 개인정보는 입력하지 마세요.": [
+    "Messages, character settings and AI replies are sent to Cloudflare Workers AI for generation, translation and safety checks. If weather is enabled, the entered location is sent to wttr.in and Cloudflare Workers AI. Do not enter sensitive personal data.",
+    "応答・翻訳・安全検査のため、会話・キャラクター設定・AI応答がCloudflare Workers AIに送信されます。天気を有効にした場合、入力した地域がwttr.inとCloudflare Workers AIに送信されます。機密情報を入力しないでください。",
+    "对话、角色设置和AI回复发送至Cloudflare Workers AI，用于生成、翻译和安全检查。启用天气后，输入的地区会发送至wttr.in和Cloudflare Workers AI。请勿输入敏感个人信息。"
   ],
   "위 내용을 확인했으며 만 18세 이상입니다": [
     "I have read the notice and am at least 18.",

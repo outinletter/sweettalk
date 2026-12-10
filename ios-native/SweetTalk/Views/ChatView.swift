@@ -51,7 +51,7 @@ struct ChatView: View {
             .onChange(of: messages.count) { withAnimation { proxy.scrollTo("bottom", anchor: .bottom) } }
             .onChange(of: replying) { withAnimation { proxy.scrollTo("bottom", anchor: .bottom) } }
         }
-        .background(Color(.systemGroupedBackground))
+        .background { SkyBackground() }
         .safeAreaInset(edge: .top, spacing: 0) {
             if !store.isOnline {
                 Label(L("오프라인 상태입니다. 네트워크 연결을 확인해주세요."), systemImage: "wifi.slash")
@@ -181,7 +181,7 @@ private struct MessageBubble: View {
             .padding(.top, 10)
             .padding(.bottom, mine ? 10 : 0)
             .foregroundStyle(mine ? Color.white : Color.primary)
-            .background(mine ? Color(red: 0.29, green: 0.31, blue: 0.78) : Color(.secondarySystemGroupedBackground),
+            .background(mine ? Color("Teal") : Color(.secondarySystemGroupedBackground),
                         in: .rect(cornerRadius: 18))
             if !mine { Spacer(minLength: 48) }
         }
@@ -202,6 +202,7 @@ private struct MessageBubble: View {
                     store.toggleSaved(message)
                 } label: {
                     Image(systemName: store.isSaved(message) ? "star.fill" : "star")
+                        .foregroundStyle(store.isSaved(message) ? (mine ? Color("Sunny") : Color("Pink")) : secondary)
                         .frame(width: 44, height: 44)
                 }
                 .accessibilityLabel(L("표현 저장"))

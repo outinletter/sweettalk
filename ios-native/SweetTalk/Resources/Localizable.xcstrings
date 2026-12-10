@@ -85,30 +85,30 @@
     }
    }
   },
-  "AI 응답·번역·안전 검사를 위해 대화 내용, 캐릭터 설정과 AI 응답이 Cloudflare를 통해 DeepSeek에 전송됩니다. 날씨 기능을 켠 경우에만 입력한 위치가 wttr.in과 DeepSeek에 전송됩니다. 민감한 개인정보는 입력하지 마세요.": {
+  "AI 응답·번역·안전 검사를 위해 대화 내용, 캐릭터 설정과 AI 응답이 Cloudflare Workers AI에 전송됩니다. 날씨 기능을 켠 경우에만 입력한 위치가 wttr.in과 Cloudflare Workers AI에 전송됩니다. 민감한 개인정보는 입력하지 마세요.": {
    "localizations": {
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "AI 응답·번역·안전 검사를 위해 대화 내용, 캐릭터 설정과 AI 응답이 Cloudflare를 통해 DeepSeek에 전송됩니다. 날씨 기능을 켠 경우에만 입력한 위치가 wttr.in과 DeepSeek에 전송됩니다. 민감한 개인정보는 입력하지 마세요."
+      "value": "AI 응답·번역·안전 검사를 위해 대화 내용, 캐릭터 설정과 AI 응답이 Cloudflare Workers AI에 전송됩니다. 날씨 기능을 켠 경우에만 입력한 위치가 wttr.in과 Cloudflare Workers AI에 전송됩니다. 민감한 개인정보는 입력하지 마세요."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "For AI replies, translation and safety checks, messages, character settings and AI replies are sent to DeepSeek through Cloudflare. Your entered location is sent to wttr.in and DeepSeek only if you turn weather on. Do not enter sensitive personal information."
+      "value": "For AI replies, translation and safety checks, messages, character settings and AI replies are sent to Cloudflare Workers AI. Your entered location is sent to wttr.in and Cloudflare Workers AI only if you turn weather on. Do not enter sensitive personal information."
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "AIの応答・翻訳・安全確認のため、会話内容、キャラクター設定、AIの応答はCloudflare経由でDeepSeekに送信されます。天気機能をオンにした場合のみ、入力した地域がwttr.inとDeepSeekに送信されます。機微な個人情報は入力しないでください。"
+      "value": "AIの応答・翻訳・安全確認のため、会話内容、キャラクター設定、AIの応答はCloudflare Workers AIに送信されます。天気機能をオンにした場合のみ、入力した地域がwttr.inとCloudflare Workers AIに送信されます。機微な個人情報は入力しないでください。"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "为生成回复、翻译和安全检查，对话内容、角色设置和AI回复会经Cloudflare发送给DeepSeek。仅在开启天气功能时，您输入的位置才会发送给wttr.in和DeepSeek。请勿输入敏感个人信息。"
+      "value": "为生成回复、翻译和安全检查，对话内容、角色设置和AI回复会发送给Cloudflare Workers AI。仅在开启天气功能时，您输入的位置才会发送给wttr.in和Cloudflare Workers AI。请勿输入敏感个人信息。"
      }
     }
    }
@@ -137,34 +137,6 @@
      "stringUnit": {
       "state": "translated",
       "value": "对话对象是虚构的AI角色，不能代替真实的人际关系。"
-     }
-    }
-   }
-  },
-  "iOS 설정에서 앱 언어를 바꾸면 대화 언어도 함께 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다.": {
-   "localizations": {
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOS 설정에서 앱 언어를 바꾸면 대화 언어도 함께 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다."
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Changing the app language in iOS Settings also changes the chat language. Text size follows your iOS setting."
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "iOSの設定でAppの言語を変えると会話の言語も変わります。文字サイズはiOSの設定に従います。"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "在 iOS 设置中更改应用语言会同时更改对话语言。文字大小跟随 iOS 设置。"
      }
     }
    }
@@ -1705,6 +1677,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "服务无法处理回复。"
+     }
+    }
+   }
+  },
+  "선택한 언어로 화면과 대화가 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "선택한 언어로 화면과 대화가 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The screens and chat use the selected language. Text size follows your iOS setting."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "選択した言語で画面と会話が切り替わります。文字サイズはiOSの設定に従います。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "界面和对话将使用所选语言。文字大小跟随 iOS 设置。"
      }
     }
    }

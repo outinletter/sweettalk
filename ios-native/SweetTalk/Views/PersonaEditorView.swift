@@ -43,6 +43,7 @@ struct PersonaEditorView: View {
                     picker("관심사", $draft.interest, PersonaOptions.interests)
                 }
             }
+            .skyBackground()
             .navigationTitle(L(isNew ? "새 연인 추가" : "페르소나 편집"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

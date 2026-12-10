@@ -25,7 +25,6 @@ enum AIService {
         guard Preferences.consented else { throw AIError.consentRequired }
         let history = turns.suffix(59).map { ChatTurn(role: $0.role, content: String($0.content.prefix(4000))) }
         struct Body: Encodable {
-            var model = "deepseek-chat"
             var messages: [ChatTurn]
             var max_tokens = 2048
             var temperature = 0.9

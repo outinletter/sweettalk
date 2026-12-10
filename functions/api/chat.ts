@@ -1,9 +1,7 @@
-import { isSafeContent, refusal } from "../../server/safety.ts";
+import { isSafeContent, refusal, runModel, type AI } from "../../server/safety.ts";
 interface Env {
-  DEEPSEEK_API_KEY: string;
-  DEEPSEEK_KEY?: string;
-  API_KEY?: string;
-  deepseek_api_key?: string;
+  // Cloudflare Dashboard -> Pages project -> Settings -> Bindings -> Workers AI, variable name: AI
+  AI?: AI;
   // Create and bind this in Cloudflare Dashboard -> Workers & Pages -> KV:
   //   Variable name: RATE_LIMIT_KV
   // Fail closed when usage protection is unavailable.
@@ -50,7 +48,7 @@ function corsHeaders(request: Request): Record<string, string> {
   const allowedOrigins = ["https://sweettalk.pages.dev", "capacitor://localhost", "https://localhost", "http://localhost"];
   return {
     "Vary": "Origin",
-    "X-SweetTalk-Revision": "review-practice-v2",
+    "X-SweetTalk-Revision": "workers-ai-v1",
     "Access-Control-Expose-Headers": "X-SweetTalk-Revision",
     "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : "https://sweettalk.pages.dev",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -63,9 +61,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
 
   try {
-    const apiKey = env.DEEPSEEK_API_KEY || env.DEEPSEEK_KEY || env.API_KEY || env.deepseek_api_key;
-
-    if (!apiKey) {
+    const ai = env.AI;
+    if (!ai) {
       return new Response(JSON.stringify({
         error: "Service temporarily unavailable.",
       }), {
@@ -130,42 +127,18 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     // Evaluate the same conversation context used for generation, including
     // multi-turn requests that become unsafe only when combined.
-    if (!await isSafeContent(apiKey, JSON.stringify({ direction: "input", persona, conversation: safeMessages.slice(1) }))) return blocked();
+    if (!await isSafeContent(ai, JSON.stringify({ direction: "input", persona, conversation: safeMessages.slice(1) }))) return blocked();
 
-    // Call the DeepSeek API
-    const response = await fetch("https://api.deepseek.com/chat/completions", {
-      method: "POST",
-      signal: AbortSignal.timeout(18000),
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: "deepseek-chat",
-        messages: safeMessages,
-        max_tokens: Math.max(1, Math.min(Number(body.max_tokens) || 2048, 2048)),
-        temperature: Number.isFinite(body.temperature) ? Math.max(0, Math.min(body.temperature, 2)) : 0.9,
-        stream: false,
-      }),
-    });
-
-    const responseText = await response.text();
-    let data;
-    try {
-      data = JSON.parse(responseText);
-    } catch {
-      return new Response(JSON.stringify({ error: "Invalid response from AI service" }), {
-        status: 502,
-        headers: { "Content-Type": "application/json", ...corsHeaders(request) },
-      });
-    }
-
-    if (!response.ok) return Response.json({ error: "AI service unavailable." }, { status: 502, headers: corsHeaders(request) });
-    const content = data.choices?.[0]?.message?.content;
-    if (typeof content !== "string" || !content.trim()) throw new Error("Empty AI response");
-    if (!await isSafeContent(apiKey, JSON.stringify({ direction: "output", content }))) return blocked();
-    return new Response(JSON.stringify(data), {
-      status: response.status,
+    const content = await runModel(ai, {
+      messages: safeMessages,
+      max_completion_tokens: Math.max(1, Math.min(Number(body.max_tokens) || 2048, 2048)),
+      temperature: Number.isFinite(body.temperature) ? Math.max(0, Math.min(body.temperature, 2)) : 0.9,
+    }, 25000);
+    if (!content.trim()) throw new Error("Empty AI response");
+    if (!await isSafeContent(ai, JSON.stringify({ direction: "output", content }))) return blocked();
+    // Same response shape as before so existing clients keep working.
+    return new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content } }] }), {
+      status: 200,
       headers: {
         "Content-Type": "application/json",
         "X-RateLimit-Remaining": String(rl.remaining),

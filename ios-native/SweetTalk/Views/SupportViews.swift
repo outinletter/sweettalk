@@ -2,6 +2,17 @@ import SwiftUI
 
 let supportEmail = "outinaddvalue@gmail.com"
 
+struct LanguagePicker: View {
+    var body: some View {
+        Picker(selection: Binding(get: { AppLanguage.current }, set: { LanguageSettings.shared.select($0) })) {
+            ForEach(AppLanguage.allCases, id: \.self) { Text(verbatim: $0.displayName).tag($0) }
+        } label: {
+            Label(L("언어"), systemImage: "globe")
+        }
+        .sensoryFeedback(.selection, trigger: AppLanguage.current)
+    }
+}
+
 struct LegalLinks: View {
     var body: some View {
         NavigationLink(L("개인정보 처리방침")) { LegalView(name: "privacy", title: "개인정보 처리방침") }
@@ -69,6 +80,7 @@ struct ReportView: View {
                     Text(verbatim: supportEmail).textSelection(.enabled)
                 }
             }
+            .skyBackground()
             .navigationTitle(L("신고 문의"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

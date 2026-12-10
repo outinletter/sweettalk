@@ -1,0 +1,230 @@
+import SwiftUI
+
+struct ChatView: View {
+    @Environment(AppStore.self) private var store
+    var personaID: String
+    @State private var input = ""
+    @State private var notice = ""
+    @State private var hidden: Set<UUID> = []
+    @State private var report: ReportTarget?
+    @State private var showEditor = false
+    @State private var showPractice = false
+    @State private var sent = 0
+    @FocusState private var inputFocused: Bool
+
+    private var messages: [Message] { store.persona(personaID)?.messages ?? [] }
+    private var replying: Bool { store.replying.contains(personaID) }
+    private var canSend: Bool { !input.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && !replying }
+
+    var body: some View {
+        let persona = store.persona(personaID)
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    ForEach(messages) { message in
+                        if hidden.contains(message.id) {
+                            HStack {
+                                Text(L("숨긴 AI 응답")).foregroundStyle(.secondary)
+                                Button(L("다시 표시")) { hidden.remove(message.id) }.frame(minHeight: 44)
+                                Spacer()
+                            }
+                        } else {
+                            MessageBubble(message: message, personaID: personaID,
+                                          onReport: { report = ReportTarget(text: message.text) },
+                                          onHide: { hidden.insert(message.id) })
+                        }
+                    }
+                    if replying {
+                        HStack(spacing: 8) {
+                            ProgressView()
+                            Text(L("답장을 쓰는 중…")).foregroundStyle(.secondary)
+                            Spacer()
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                    Color.clear.frame(height: 1).id("bottom")
+                }
+                .padding()
+            }
+            .defaultScrollAnchor(.bottom)
+            .scrollDismissesKeyboard(.interactively)
+            .onChange(of: messages.count) { withAnimation { proxy.scrollTo("bottom", anchor: .bottom) } }
+            .onChange(of: replying) { withAnimation { proxy.scrollTo("bottom", anchor: .bottom) } }
+        }
+        .background(Color(.systemGroupedBackground))
+        .safeAreaInset(edge: .top, spacing: 0) {
+            if !store.isOnline {
+                Label(L("오프라인 상태입니다. 네트워크 연결을 확인해주세요."), systemImage: "wifi.slash")
+                    .font(.footnote)
+                    .frame(maxWidth: .infinity)
+                    .padding(8)
+                    .background(.bar)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) { inputBar(persona?.name ?? "") }
+        .navigationTitle("\(persona?.name ?? "") · AI")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(L("연습"), systemImage: "graduationcap") { showPractice = true }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(L("편집"), systemImage: "person.crop.circle") { showEditor = true }
+            }
+        }
+        .sheet(isPresented: $showEditor) {
+            if let persona {
+                PersonaEditorView(persona: persona) { edited in
+                    var latest = edited
+                    latest.messages = store.persona(personaID)?.messages ?? edited.messages
+                    store.upsert(latest)
+                }
+            }
+        }
+        .sheet(isPresented: $showPractice) {
+            PracticeView { input = String($0.prefix(500)); inputFocused = true }
+        }
+        .sheet(item: $report) { ReportView(text: String($0.text.prefix(2000))) }
+        .sensoryFeedback(.impact(weight: .light), trigger: sent)
+        .sensoryFeedback(.warning, trigger: notice) { _, new in !new.isEmpty }
+        .task {
+            if messages.isEmpty { store.reply(to: personaID) }
+        }
+    }
+
+    private func inputBar(_ name: String) -> some View {
+        VStack(alignment: .trailing, spacing: 4) {
+            if !notice.isEmpty {
+                Text(notice).font(.footnote).foregroundStyle(.red).frame(maxWidth: .infinity)
+            }
+            HStack(alignment: .bottom, spacing: 8) {
+                TextField("\(name) · \(L("메시지"))", text: $input, axis: .vertical)
+                    .lineLimit(1...5)
+                    .focused($inputFocused)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 10)
+                    .background(Color(.secondarySystemBackground), in: .rect(cornerRadius: 20))
+                    .onChange(of: input) { _, value in
+                        notice = ""
+                        if value.count > 500 { input = String(value.prefix(500)) }
+                    }
+                Button(action: send) {
+                    Image(systemName: "arrow.up.circle.fill").font(.system(size: 32))
+                }
+                .frame(minWidth: 44, minHeight: 44)
+                .disabled(!canSend)
+                .keyboardShortcut(.return, modifiers: .command)
+                .accessibilityLabel(L("전송"))
+            }
+            if input.count > 400 {
+                Text("\(input.count)/500").font(.caption).foregroundStyle(.secondary)
+            }
+        }
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .background(.bar)
+    }
+
+    private func send() {
+        guard canSend else { return }
+        let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        if let problem = store.send(text, to: personaID) {
+            notice = problem
+        } else {
+            input = ""
+            sent += 1
+        }
+    }
+}
+
+struct ReportTarget: Identifiable {
+    let id = UUID()
+    var text: String
+}
+
+private struct MessageBubble: View {
+    @Environment(AppStore.self) private var store
+    var message: Message
+    var personaID: String
+    var onReport: () -> Void
+    var onHide: () -> Void
+    @State private var showTranslation = true
+
+    private var mine: Bool { message.isUser }
+    private var secondary: Color { mine ? .white.opacity(0.85) : .secondary }
+
+    var body: some View {
+        HStack {
+            if mine { Spacer(minLength: 48) }
+            VStack(alignment: .leading, spacing: 8) {
+                Text(message.text).textSelection(.enabled)
+                if message.isError == true {
+                    Button(L("다시 시도"), systemImage: "arrow.clockwise") { store.retry(message.id, in: personaID) }
+                        .buttonStyle(.bordered)
+                        .disabled(store.replying.contains(personaID))
+                }
+                if !message.translation.isEmpty { translation }
+                if !mine {
+                    Menu {
+                        Button(L("복사"), systemImage: "doc.on.doc") { UIPasteboard.general.string = message.text }
+                        Button(L("숨기기"), systemImage: "eye.slash", action: onHide)
+                        Button(L("응답 신고"), systemImage: "exclamationmark.bubble", role: .destructive, action: onReport)
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .frame(width: 44, height: 44, alignment: .leading)
+                            .contentShape(.rect)
+                    }
+                    .accessibilityLabel(L("응답 신고 및 더 보기"))
+                }
+            }
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+            .padding(.bottom, mine ? 10 : 0)
+            .foregroundStyle(mine ? Color.white : Color.primary)
+            .background(mine ? Color(red: 0.29, green: 0.31, blue: 0.78) : Color(.secondarySystemGroupedBackground),
+                        in: .rect(cornerRadius: 18))
+            if !mine { Spacer(minLength: 48) }
+        }
+    }
+
+    @ViewBuilder private var translation: some View {
+        Divider()
+        HStack(spacing: 16) {
+            Button {
+                showTranslation.toggle()
+            } label: {
+                Label(AppLanguage.current == .en ? "KO" : "EN", systemImage: showTranslation ? "chevron.down" : "chevron.right")
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .accessibilityLabel(L(showTranslation ? "번역 접기" : "번역 펼치기"))
+            if !message.translationFailed {
+                Button {
+                    store.toggleSaved(message)
+                } label: {
+                    Image(systemName: store.isSaved(message) ? "star.fill" : "star")
+                        .frame(width: 44, height: 44)
+                }
+                .accessibilityLabel(L("표현 저장"))
+                .accessibilityAddTraits(store.isSaved(message) ? .isSelected : [])
+                .sensoryFeedback(.success, trigger: store.isSaved(message)) { _, saved in saved }
+            }
+        }
+        .buttonStyle(.borderless)
+        .font(.subheadline.weight(.semibold))
+        .tint(secondary)
+        .foregroundStyle(secondary)
+        if showTranslation {
+            if message.translationFailed {
+                Text(L("번역에 실패했어요")).font(.subheadline)
+                Button(L("다시 시도")) { store.translate(message.id, in: personaID) }
+                    .buttonStyle(.bordered)
+            } else {
+                Text(message.translation).textSelection(.enabled)
+                if let alternative = message.alternatives.first {
+                    Text(L("다른 표현:")).font(.caption).foregroundStyle(secondary)
+                    Text(alternative).italic().foregroundStyle(secondary).textSelection(.enabled)
+                }
+            }
+        }
+    }
+}

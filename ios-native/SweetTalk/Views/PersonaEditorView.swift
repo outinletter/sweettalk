@@ -13,7 +13,7 @@ struct PersonaEditorView: View {
         let value = persona ?? Persona(
             gender: PersonaOptions.genders[0], name: "", age: "24",
             personality: PersonaOptions.personalities[0], tone: PersonaOptions.tones[0],
-            interest: PersonaOptions.interests[0])
+            interest: PersonaOptions.interests[0], level: PersonaOptions.levels[0], topic: PersonaOptions.topics[0])
         isNew = persona == nil
         original = value
         self.onSave = onSave
@@ -37,6 +37,10 @@ struct PersonaEditorView: View {
                     Text(L("캐릭터는 18세 이상 가상의 성인입니다."))
                 }
                 Section {
+                    optionalPicker("레벨", $draft.level, PersonaOptions.levels)
+                    optionalPicker("주제", $draft.topic, PersonaOptions.topics)
+                }
+                Section {
                     picker("성별", $draft.gender, PersonaOptions.genders)
                     picker("성격", $draft.personality, PersonaOptions.personalities)
                     picker("말투", $draft.tone, PersonaOptions.tones)
@@ -44,7 +48,7 @@ struct PersonaEditorView: View {
                 }
             }
             .skyBackground()
-            .navigationTitle(L(isNew ? "새 연인 추가" : "페르소나 편집"))
+            .navigationTitle(L(isNew ? "새 친구 추가" : "페르소나 편집"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -67,6 +71,13 @@ struct PersonaEditorView: View {
             .onAppear { nameFocused = isNew }
         }
         .interactiveDismissDisabled(draft != original)
+    }
+
+    private func optionalPicker(_ title: String, _ selection: Binding<String?>, _ options: [String]) -> some View {
+        Picker(L(title), selection: selection) {
+            Text(L("없음")).tag(String?.none)
+            ForEach(options, id: \.self) { Text(L($0)).tag(String?.some($0)) }
+        }
     }
 
     private func picker(_ title: String, _ selection: Binding<String>, _ options: [String]) -> some View {

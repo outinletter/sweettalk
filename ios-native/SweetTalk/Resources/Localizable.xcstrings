@@ -1,6 +1,34 @@
 {
  "sourceLanguage": "ko",
  "strings": {
+  "%lld일 연속 학습": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld일 연속 학습"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld-day streak"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld日連続学習"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "连续学习%lld天"
+     }
+    }
+   }
+  },
   "4일 동안 대화가 없으면 안부 메시지 받기": {
    "localizations": {
     "ko": {
@@ -113,6 +141,34 @@
     }
    }
   },
+  "AI 친구들과 대화하며 표현을 익혀 보세요": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "AI 친구들과 대화하며 표현을 익혀 보세요"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chat with AI friends and pick up expressions"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "AIの友だちと話して表現を身につけよう"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "和 AI 朋友聊天，学习表达"
+     }
+    }
+   }
+  },
   "SweetTalk의 대화 상대는 AI가 생성한 가상의 캐릭터이며, 실제 인간관계를 대체하지 않습니다.": {
    "localizations": {
     "ko": {
@@ -197,6 +253,62 @@
     }
    }
   },
+  "고급": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "고급"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Advanced"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "上級"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "高级"
+     }
+    }
+   }
+  },
+  "공항 체크인 대화를 연습하고 싶어요. 직원 역할을 해 주세요.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "공항 체크인 대화를 연습하고 싶어요. 직원 역할을 해 주세요."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I want to practice airport check-in. Please play the staff."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "空港のチェックインを練習したいです。係員の役をしてください。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我想练习机场值机，请扮演工作人员。"
+     }
+    }
+   }
+  },
   "관심사": {
    "localizations": {
     "ko": {
@@ -249,6 +361,62 @@
      "stringUnit": {
       "state": "translated",
       "value": "用这个表达写一个新句子"
+     }
+    }
+   }
+  },
+  "길을 묻는 대화를 연습하고 싶어요. 제가 먼저 물어볼게요.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "길을 묻는 대화를 연습하고 싶어요. 제가 먼저 물어볼게요."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I want to practice asking for directions. I’ll ask first."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "道を尋ねる練習をしたいです。私から聞きます。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我想练习问路，我先问。"
+     }
+    }
+   }
+  },
+  "나의 AI 친구 %@ 님과 대화하기": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "나의 AI 친구 %@ 님과 대화하기"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Chat with your AI friend %@"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "AIの友だち%@さんと話す"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "和你的 AI 朋友%@聊天"
      }
     }
    }
@@ -673,6 +841,34 @@
     }
    }
   },
+  "대화 주제": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대화 주제"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topics"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "会話テーマ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "话题"
+     }
+    }
+   }
+  },
   "대화는 이 기기에만 저장돼요. 앱 삭제·기기 변경 전에 백업 내보내기로 저장해두세요.": {
    "localizations": {
     "ko": {
@@ -813,34 +1009,6 @@
     }
    }
   },
-  "대화할 연인을 선택하세요": {
-   "localizations": {
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "대화할 연인을 선택하세요"
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Select a companion"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "会話する相手を選んでください"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "请选择聊天对象"
-     }
-    }
-   }
-  },
   "독서·영화": {
    "localizations": {
     "ko": {
@@ -921,6 +1089,90 @@
      "stringUnit": {
       "state": "translated",
       "value": "同意并继续"
+     }
+    }
+   }
+  },
+  "레벨": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "레벨"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Level"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "レベル"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "级别"
+     }
+    }
+   }
+  },
+  "리뷰/학습": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "리뷰/학습"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Review"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "復習・学習"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "复习"
+     }
+    }
+   }
+  },
+  "마이페이지": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "마이페이지"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My Page"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "マイページ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我的"
      }
     }
    }
@@ -1033,6 +1285,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "发送过于频繁，请稍候。"
+     }
+    }
+   }
+  },
+  "면접 연습을 하고 싶어요. 첫 질문을 해 주세요.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "면접 연습을 하고 싶어요. 첫 질문을 해 주세요."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I want to practice a job interview. Ask the first question."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "面接の練習をしたいです。最初の質問をしてください。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我想练习面试，请问第一个问题。"
      }
     }
    }
@@ -1513,6 +1793,34 @@
     }
    }
   },
+  "비즈니스": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비즈니스"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Business"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ビジネス"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "商务"
+     }
+    }
+   }
+  },
   "삭제": {
    "localizations": {
     "ko": {
@@ -1597,30 +1905,30 @@
     }
    }
   },
-  "새 연인 추가": {
+  "새 친구 추가": {
    "localizations": {
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "새 연인 추가"
+      "value": "새 친구 추가"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Add companion"
+      "value": "Add friend"
      }
     },
     "ja": {
      "stringUnit": {
       "state": "translated",
-      "value": "恋人を追加"
+      "value": "友だちを追加"
      }
     },
     "zh-Hans": {
      "stringUnit": {
       "state": "translated",
-      "value": "添加伴侣"
+      "value": "添加朋友"
      }
     }
    }
@@ -1849,6 +2157,34 @@
     }
    }
   },
+  "시작하기": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "시작하기"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Get started"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "始める"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "开始"
+     }
+    }
+   }
+  },
   "시작하기 전에 확인해주세요": {
    "localizations": {
     "ko": {
@@ -1933,34 +2269,6 @@
     }
    }
   },
-  "아직 만든 연인이 없어요": {
-   "localizations": {
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "아직 만든 연인이 없어요"
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "No companions yet"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "パートナーはまだいません"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "暂无伴侣"
-     }
-    }
-   }
-  },
   "애교 섞인 말투": {
    "localizations": {
     "ko": {
@@ -2017,6 +2325,34 @@
     }
    }
   },
+  "없음": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "없음"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "None"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "なし"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "无"
+     }
+    }
+   }
+  },
   "여자친구": {
    "localizations": {
     "ko": {
@@ -2041,6 +2377,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "女性伴侣"
+     }
+    }
+   }
+  },
+  "여행": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "여행"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Travel"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "旅行"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "旅行"
      }
     }
    }
@@ -2101,34 +2465,6 @@
     }
    }
   },
-  "연인 목록": {
-   "localizations": {
-    "ko": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "연인 목록"
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Companions"
-     }
-    },
-    "ja": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "パートナー一覧"
-     }
-    },
-    "zh-Hans": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "伴侣列表"
-     }
-    }
-   }
-  },
   "영어 대화는 한국어로, 그 외 언어는 영어로 번역": {
    "localizations": {
     "ko": {
@@ -2185,6 +2521,62 @@
     }
    }
   },
+  "오늘 %1$lld분 · 목표 %2$lld분": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘 %1$lld분 · 목표 %2$lld분"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%1$lld min today · goal %2$lld min"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日%1$lld分・目標%2$lld分"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今天%1$lld分钟 · 目标%2$lld分钟"
+     }
+    }
+   }
+  },
+  "오늘 첫 대화를 시작해 보세요": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘 첫 대화를 시작해 보세요"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start your first chat today"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日の最初の会話を始めよう"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "开始今天的第一次对话吧"
+     }
+    }
+   }
+  },
   "오늘의 대화 한도에 도달했어요. 내일 다시 이용해주세요.": {
    "localizations": {
     "ko": {
@@ -2237,6 +2629,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "已达今日使用上限。"
+     }
+    }
+   }
+  },
+  "오늘의 추천 대화": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오늘의 추천 대화"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Today’s pick"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日のおすすめ会話"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "今日推荐对话"
      }
     }
    }
@@ -2349,6 +2769,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "撤回数据传输同意"
+     }
+    }
+   }
+  },
+  "요즘 재미있게 본 영화 이야기를 하고 싶어요.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "요즘 재미있게 본 영화 이야기를 하고 싶어요."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I’d like to talk about a movie I enjoyed recently."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "最近おもしろかった映画の話をしたいです。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我想聊聊最近看过的好电影。"
      }
     }
    }
@@ -2661,6 +3109,34 @@
     }
    }
   },
+  "이 분류에는 아직 친구가 없어요": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이 분류에는 아직 친구가 없어요"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No friends in this category yet"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "このカテゴリにはまだ友だちがいません"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "此分类还没有朋友"
+     }
+    }
+   }
+  },
   "이름": {
    "localizations": {
     "ko": {
@@ -2769,6 +3245,62 @@
      "stringUnit": {
       "state": "translated",
       "value": "使用条款"
+     }
+    }
+   }
+  },
+  "일상": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "일상"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Daily"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日常"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日常"
+     }
+    }
+   }
+  },
+  "일상 대화": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "일상 대화"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Daily talk"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日常会話"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "日常对话"
      }
     }
    }
@@ -2941,6 +3473,34 @@
     }
    }
   },
+  "전체": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "전체"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "すべて"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "全部"
+     }
+    }
+   }
+  },
   "정말 삭제할까요? 되돌릴 수 없어요.": {
    "localizations": {
     "ko": {
@@ -3053,6 +3613,62 @@
     }
    }
   },
+  "주제": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주제"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Topic"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "テーマ"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "主题"
+     }
+    }
+   }
+  },
+  "중급": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "중급"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Intermediate"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "中級"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "中级"
+     }
+    }
+   }
+  },
   "직설적이고 솔직한": {
    "localizations": {
     "ko": {
@@ -3077,6 +3693,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "直接坦诚"
+     }
+    }
+   }
+  },
+  "초급": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "초급"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beginner"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "初級"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "初级"
      }
     }
    }
@@ -3133,6 +3777,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "外冷内热"
+     }
+    }
+   }
+  },
+  "친구들": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "친구들"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Friends"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "友だち"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "朋友"
      }
     }
    }
@@ -3389,6 +4061,34 @@
     }
    }
   },
+  "프리토킹": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "프리토킹"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Free talk"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "フリートーク"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "自由对话"
+     }
+    }
+   }
+  },
   "현재 대화와 저장한 표현을 백업 내용으로 바꿀까요?": {
    "localizations": {
     "ko": {
@@ -3497,6 +4197,34 @@
      "stringUnit": {
       "state": "translated",
       "value": "设置"
+     }
+    }
+   }
+  },
+  "회의에서 의견을 말하는 연습을 하고 싶어요. 안건을 하나 제시해 주세요.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "회의에서 의견을 말하는 연습을 하고 싶어요. 안건을 하나 제시해 주세요."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I want to practice sharing opinions in a meeting. Give me an agenda item."
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "会議で意見を言う練習をしたいです。議題を一つ出してください。"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "我想练习在会议上发表意见，请给一个议题。"
      }
     }
    }

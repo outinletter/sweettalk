@@ -36,3 +36,34 @@ public struct Translation: Codable, Equatable, Sendable {
         return value
     }
 }
+
+/// 학습 기록: 메시지를 보낸 날과 대화 화면에 머문 시간(초).
+public struct StudyLog: Codable, Equatable, Sendable {
+    public static let goalMinutes = 20
+    public var seconds: [String: Int] = [:]
+    public var activeDays: Set<String> = []
+    public init() {}
+
+    public static func key(_ date: Date, calendar: Calendar = .current) -> String {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    public mutating func markActive(_ date: Date = Date()) { activeDays.insert(Self.key(date)) }
+    public mutating func add(seconds value: Int, on date: Date = Date()) { seconds[Self.key(date), default: 0] += max(0, value) }
+    public func minutes(on date: Date = Date()) -> Int { (seconds[Self.key(date)] ?? 0) / 60 }
+
+    /// 오늘(아직 안 했으면 어제)부터 거꾸로 이어진 날 수.
+    public func streak(today: Date = Date(), calendar: Calendar = .current) -> Int {
+        var day = today
+        if !activeDays.contains(Self.key(day, calendar: calendar)) {
+            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        }
+        var count = 0
+        while activeDays.contains(Self.key(day, calendar: calendar)) {
+            count += 1
+            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        }
+        return count
+    }
+}

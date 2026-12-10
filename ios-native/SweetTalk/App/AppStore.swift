@@ -23,6 +23,10 @@ final class AppStore {
     var phrases: [Phrase] = [] { didSet { scheduleSave() } }
     var consented = Preferences.consented
     var selection: String?
+    var tab = AppTab.friends
+    /// 주제·연습 화면에서 고른 문장. 대화 입력창에 채운다.
+    var draft: String?
+    var study = StudyLog() { didSet { UserDefaults.standard.set(try? JSONEncoder().encode(study), forKey: "study") } }
     var replying: Set<String> = []
     var isOnline = true
     var storageError = false
@@ -53,6 +57,8 @@ final class AppStore {
             }
         }
         loaded = true
+        if let data = UserDefaults.standard.data(forKey: "study"),
+           let saved = try? JSONDecoder().decode(StudyLog.self, from: data) { study = saved }
         monitor.pathUpdateHandler = { [weak self] path in
             Task { @MainActor in self?.isOnline = path.status == .satisfied }
         }
@@ -118,7 +124,34 @@ final class AppStore {
         phrases = []
         translationCache = [:]
         Preferences.location = ""
+        study = StudyLog()
+        UserDefaults.standard.removeObject(forKey: "presetsAdded")
         save()
+    }
+
+    // MARK: 기본 친구·열기
+
+    func addPresetsIfNeeded() {
+        guard !UserDefaults.standard.bool(forKey: "presetsAdded") else { return }
+        UserDefaults.standard.set(true, forKey: "presetsAdded")
+        personas += Presets.all.filter { persona($0.id) == nil }
+    }
+
+    /// 아직 대화를 시작하지 않은 기본 친구의 인사를 현재 언어로 바꾼다.
+    func refreshGreetings() {
+        for index in personas.indices {
+            let item = personas[index]
+            if Presets.isPreset(item.id), item.messages.count == 1, item.messages[0].role == "ai",
+               let greeting = Presets.greeting(for: item.id) {
+                personas[index].messages = [greeting]
+            }
+        }
+    }
+
+    func open(_ id: String, draft text: String? = nil) {
+        draft = text
+        tab = .friends
+        selection = id
     }
 
     // MARK: 캐릭터·표현
@@ -185,6 +218,7 @@ final class AppStore {
         }
         let message = Message(role: "user", text: String(text.prefix(500)))
         update(id) { $0.messages.append(message) }
+        study.markActive()
         CheckIn.schedule(for: persona)
         translate(message.id, in: id)
         reply(to: id)
@@ -253,6 +287,6 @@ final class AppStore {
         guard consented else { return }
         let due = CheckIn.takeDue()
         if let due { update(due.personaId) { $0.messages.append(Message(role: "ai", text: due.text)) } }
-        if let personaId, persona(personaId) != nil { selection = personaId }
+        if let personaId, persona(personaId) != nil { open(personaId) }
     }
 }

@@ -23,4 +23,16 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(try Backup.decode(Data(web.utf8)).personas.first?.messages.first?.translation, "Hi")
         XCTAssertThrowsError(try Backup.decode(Data(web.replacingOccurrences(of: "\"24\"", with: "\"17\"").utf8)))
     }
+
+    func testStreak() {
+        var log = StudyLog()
+        let today = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertEqual(log.streak(today: today), 0)
+        for offset in [1, 2, 4] { log.markActive(today.addingTimeInterval(Double(-offset) * 86400)) }
+        XCTAssertEqual(log.streak(today: today), 2)
+        log.markActive(today)
+        XCTAssertEqual(log.streak(today: today), 3)
+        log.add(seconds: 125, on: today)
+        XCTAssertEqual(log.minutes(on: today), 2)
+    }
 }

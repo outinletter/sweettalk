@@ -10,6 +10,7 @@ private struct BackupDocument: FileDocument {
 }
 
 struct SettingsView: View {
+    var isSheet = true
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -23,7 +24,6 @@ struct SettingsView: View {
     @State private var pendingImport: Data?
     @State private var importFailed = false
     @State private var exportFailed = false
-    @State private var confirmClear = false
     @State private var confirmRevoke = false
     @State private var confirmDelete = false
     @AppStorage("lastExport") private var lastExport = 0.0
@@ -57,10 +57,12 @@ struct SettingsView: View {
                 }
             }
             .skyBackground()
-            .navigationTitle(L("환경설정"))
+            .navigationTitle(L(isSheet ? "환경설정" : "마이페이지"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button(L("완료")) { dismiss() } }
+                if isSheet {
+                    ToolbarItem(placement: .confirmationAction) { Button(L("완료")) { dismiss() } }
+                }
             }
             .onDisappear { Preferences.location = String(location.prefix(200)) }
         }
@@ -69,12 +71,6 @@ struct SettingsView: View {
     @ViewBuilder private var chatSections: some View {
         Section {
             NavigationLink(L("저장한 표현 복습")) { PhraseBookView() }
-            if let id = store.selection, store.persona(id) != nil {
-                Button(L("대화 내용 전체 삭제"), role: .destructive) { confirmClear = true }
-                    .confirmationDialog(L("정말 삭제할까요? 되돌릴 수 없어요."), isPresented: $confirmClear, titleVisibility: .visible) {
-                        Button(L("삭제하기"), role: .destructive) { store.clearChat(id); dismiss() }
-                    }
-            }
         }
         Section {
             Toggle(L("날씨 및 위치 사용 (선택)"), isOn: $weather)

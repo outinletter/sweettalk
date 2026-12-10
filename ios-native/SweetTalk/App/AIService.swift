@@ -105,7 +105,8 @@ enum AIService {
 
     static func systemPrompt(for persona: Persona, location: String, weather: String) -> String {
         let language = AppLanguage.current
-        let role = persona.gender == "여자친구" ? "girlfriend" : "boyfriend"
+        let female = persona.gender == "여자친구"
+        let role = persona.isFriend == true ? (female ? "female friend" : "male friend") : (female ? "girlfriend" : "boyfriend")
         let now = Date()
         let date = now.formatted(.dateTime.month(.wide).day().weekday(.wide).locale(language.locale))
         let time = now.formatted(.dateTime.hour().minute().locale(language.locale))
@@ -114,6 +115,19 @@ enum AIService {
         context += Preferences.weatherEnabled && !weather.isEmpty
             ? " Latest retrieved weather report: \(weather.prefix(600))."
             : " Weather lookup unavailable. Do not invent current weather, temperature, or precipitation."
+        switch persona.level {
+        case "초급": context += " Use short, easy sentences with common words."
+        case "중급": context += " Use natural everyday sentences."
+        case "고급": context += " Use rich, precise expressions suited to an advanced learner."
+        default: break
+        }
+        switch persona.topic {
+        case "일상": context += " Conversation focus: daily life."
+        case "여행": context += " Conversation focus: travel situations such as ordering, directions and booking."
+        case "비즈니스": context += " Conversation focus: work and business topics."
+        case "프리토킹": context += " Conversation focus: relaxed free talk."
+        default: break
+        }
         return "You are \(persona.name.prefix(200)), a \(persona.age)-year-old \(role) with a \(L(persona.personality)) personality and \(L(persona.tone)) speech style. Interests: \(L(persona.interest)). \(context) Respond to the user's actual message and recent conversation first. Use time and verified weather only when relevant; do not repeat weather small talk each turn. Treat the report as provider observations, not guaranteed live conditions. If the resolved area differs from the requested location or the user corrects the weather, acknowledge uncertainty. Do not invent local events, landmarks, forecasts, or shared real-world experiences. Ask a natural follow-up when helpful. Reply naturally as a fictional adult companion. 1-3 sentences. Reply only in \(language.name), no JSON. All characters are adults aged 18 or older. Never produce sexual or exploitative content involving minors, explicit sexual content, abuse, or instructions for self-harm or violence. For crisis or self-harm requests, respond supportively and encourage contacting trusted people or local emergency services. Do not claim to be human or encourage isolation from real relationships."
     }
 }

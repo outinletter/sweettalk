@@ -9,6 +9,9 @@ struct ChatView: View {
     @State private var report: ReportTarget?
     @State private var showEditor = false
     @State private var showPractice = false
+    @State private var confirmClear = false
+    @State private var enteredAt: Date?
+    @Environment(\.scenePhase) private var scenePhase
     @State private var sent = 0
     @FocusState private var inputFocused: Bool
 
@@ -69,7 +72,12 @@ struct ChatView: View {
                 Button(L("연습"), systemImage: "graduationcap") { showPractice = true }
             }
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("편집"), systemImage: "person.crop.circle") { showEditor = true }
+                Menu {
+                    Button(L("편집"), systemImage: "person.crop.circle") { showEditor = true }
+                    Button(L("대화 내용 전체 삭제"), systemImage: "trash", role: .destructive) { confirmClear = true }
+                } label: {
+                    Label(L("편집"), systemImage: "ellipsis.circle")
+                }
             }
         }
         .sheet(isPresented: $showEditor) {
@@ -87,8 +95,23 @@ struct ChatView: View {
         .sheet(item: $report) { ReportView(text: String($0.text.prefix(2000))) }
         .sensoryFeedback(.impact(weight: .light), trigger: sent)
         .sensoryFeedback(.warning, trigger: notice) { _, new in !new.isEmpty }
+        .confirmationDialog(L("정말 삭제할까요? 되돌릴 수 없어요."), isPresented: $confirmClear, titleVisibility: .visible) {
+            Button(L("삭제하기"), role: .destructive) { store.clearChat(personaID); store.reply(to: personaID) }
+        }
         .task {
             if messages.isEmpty { store.reply(to: personaID) }
+        }
+        .onAppear {
+            enteredAt = Date()
+            if let draft = store.draft {
+                input = String(draft.prefix(500))
+                store.draft = nil
+                inputFocused = true
+            }
+        }
+        .onDisappear { recordTime() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { enteredAt = Date() } else { recordTime() }
         }
     }
 
@@ -123,6 +146,13 @@ struct ChatView: View {
         .padding(.horizontal)
         .padding(.vertical, 8)
         .background(.bar)
+    }
+
+    /// 대화 화면에 머문 시간을 학습 시간으로 기록한다(한 번에 최대 30분).
+    private func recordTime() {
+        guard let start = enteredAt else { return }
+        enteredAt = nil
+        store.study.add(seconds: min(Int(Date().timeIntervalSince(start)), 1800))
     }
 
     private func send() {

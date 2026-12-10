@@ -30,11 +30,17 @@ public struct Persona: Codable, Hashable, Identifiable, Sendable {
     public var tone: String
     public var interest: String
     public var messages: [Message]
+    public var level: String?
+    public var topic: String?
+    public var avatar: String?
+    public var isFriend: Bool?
 
     public init(id: String = UUID().uuidString, gender: String, name: String, age: String,
-                personality: String, tone: String, interest: String, messages: [Message] = []) {
+                personality: String, tone: String, interest: String, messages: [Message] = [],
+                level: String? = nil, topic: String? = nil, avatar: String? = nil, isFriend: Bool? = nil) {
         self.id = id; self.gender = gender; self.name = name; self.age = age
         self.personality = personality; self.tone = tone; self.interest = interest; self.messages = messages
+        self.level = level; self.topic = topic; self.avatar = avatar; self.isFriend = isFriend
     }
 }
 
@@ -53,6 +59,8 @@ public enum PersonaOptions {
     public static let tones = ["애교 섞인 말투", "반말로 편하게", "존댓말로 다정하게", "직설적이고 솔직한"]
     public static let interests = ["카페·맛집 탐방", "독서·영화", "음악·공연", "운동·여행", "게임·애니"]
     public static let ages = Array(18...99)
+    public static let levels = ["초급", "중급", "고급"]
+    public static let topics = ["일상", "여행", "비즈니스", "프리토킹"]
 }
 
 public struct Backup: Codable {

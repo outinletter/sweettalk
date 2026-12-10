@@ -14,3 +14,20 @@ extension View {
         scrollContentBackground(.hidden).background { SkyBackground() }
     }
 }
+
+extension View {
+    /// 흰 카드: 둥근 모서리와 옅은 그림자.
+    func card(_ fill: Color = Color("Surface"), radius: CGFloat = 20) -> some View {
+        padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(fill, in: .rect(cornerRadius: radius, style: .continuous))
+            .shadow(color: .black.opacity(0.07), radius: 8, y: 3)
+    }
+
+    /// 목록 안에서 카드를 놓는 행 설정.
+    func cardRow() -> some View {
+        listRowBackground(Color.clear)
+            .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16))
+    }
+}

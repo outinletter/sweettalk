@@ -4396,6 +4396,34 @@
      }
     }
    }
+  },
+  "키보드 닫기": {
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dismiss keyboard"
+     }
+    },
+    "ja": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "キーボードを閉じる"
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "키보드 닫기"
+     }
+    },
+    "zh-Hans": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "收起键盘"
+     }
+    }
+   }
   }
  },
  "version": "1.0"

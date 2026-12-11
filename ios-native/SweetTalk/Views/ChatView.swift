@@ -149,6 +149,16 @@ struct ChatView: View {
                         notice = ""
                         if value.count > 500 { input = String(value.prefix(500)) }
                     }
+                if inputFocused {
+                    Button { inputFocused = false } label: {
+                        Image(systemName: "keyboard.chevron.compact.down")
+                            .font(.system(size: 20))
+                            .frame(width: 44, height: 44)
+                            .contentShape(.rect)
+                    }
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel(L("키보드 닫기"))
+                }
                 Button(action: send) {
                     Image(systemName: "arrow.up.circle.fill").font(.system(size: 32))
                 }

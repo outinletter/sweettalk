@@ -35,4 +35,22 @@ final class CoreTests: XCTestCase {
         log.add(seconds: 125, on: today)
         XCTAssertEqual(log.minutes(on: today), 2)
     }
+
+    func testDuplicatePresetsAreRemovedOnlyWhenUntouched() {
+        func persona(_ id: String, _ name: String, _ messages: [Message] = []) -> Persona {
+            Persona(id: id, gender: "여자친구", name: name, age: "24", personality: "", tone: "", interest: "", messages: messages)
+        }
+        let names = ["preset-a": ["서윤", "Seoyun"]]
+        let mine = persona("1", "서윤")
+        let fresh = persona("preset-a", "Seoyun", [Message(role: "ai", text: "hi")])
+        let used = persona("preset-a", "Seoyun", [Message(role: "ai", text: "hi"), Message(role: "user", text: "yo")])
+        XCTAssertEqual(PresetCleanup.removingDuplicates([mine, fresh], names: names).map(\.id), ["1"])
+        XCTAssertEqual(PresetCleanup.removingDuplicates([mine, used], names: names).count, 2)
+        XCTAssertEqual(PresetCleanup.removingDuplicates([fresh], names: names).count, 1)
+    }
+
+    func testTextLanguage() {
+        XCTAssertEqual(TextLanguage.code(of: "좋은 아침입니다! 어서 오세요."), "ko")
+        XCTAssertEqual(TextLanguage.code(of: "What can I get started for you today?"), "en")
+    }
 }

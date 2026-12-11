@@ -137,9 +137,17 @@ final class AppStore {
         personas += Presets.all.filter { persona($0.id) == nil }
     }
 
-    /// 아직 대화를 시작하지 않은 기본 친구의 인사를 현재 언어로 바꾼다.
+    /// 중복된 기본 친구를 빼고, 이름과 아직 시작하지 않은 대화의 인사를 현재 언어로 바꾼다.
     func refreshGreetings() {
+        let cleaned = PresetCleanup.removingDuplicates(personas, names: Presets.names)
+        if cleaned.count != personas.count { personas = cleaned }
+        let current = Dictionary(uniqueKeysWithValues: Presets.all.map { ($0.id, $0.name) })
         for index in personas.indices {
+            let id = personas[index].id
+            if let name = current[id], name != personas[index].name,
+               Presets.names[id]?.contains(personas[index].name) == true {
+                personas[index].name = name
+            }
             let item = personas[index]
             if Presets.isPreset(item.id), item.messages.count == 1, item.messages[0].role == "ai",
                let greeting = Presets.greeting(for: item.id) {

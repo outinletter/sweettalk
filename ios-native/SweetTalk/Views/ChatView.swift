@@ -193,23 +193,12 @@ private struct MessageBubble: View {
                         .buttonStyle(.bordered)
                         .disabled(store.replying.contains(personaID))
                 }
-                if !message.translation.isEmpty { translation }
-                if !mine {
-                    Menu {
-                        Button(L("복사"), systemImage: "doc.on.doc") { UIPasteboard.general.string = message.text }
-                        Button(L("숨기기"), systemImage: "eye.slash", action: onHide)
-                        Button(L("응답 신고"), systemImage: "exclamationmark.bubble", role: .destructive, action: onReport)
-                    } label: {
-                        Image(systemName: "ellipsis")
-                            .frame(width: 44, height: 44, alignment: .leading)
-                            .contentShape(.rect)
-                    }
-                    .accessibilityLabel(L("응답 신고 및 더 보기"))
-                }
+                if !message.translation.isEmpty || !mine { actions }
+                if !message.translation.isEmpty, showTranslation { translation }
             }
             .padding(.horizontal, 14)
             .padding(.top, 10)
-            .padding(.bottom, mine ? 10 : 0)
+            .padding(.bottom, mine && message.translation.isEmpty || showTranslation && !message.translation.isEmpty ? 10 : 0)
             .foregroundStyle(mine ? Color.white : Color.primary)
             .background(mine ? Color("Teal") : Color(.secondarySystemGroupedBackground),
                         in: .rect(cornerRadius: 18))
@@ -217,34 +206,55 @@ private struct MessageBubble: View {
         }
     }
 
-    @ViewBuilder private var translation: some View {
-        Divider()
-        HStack(spacing: 16) {
-            Button {
-                showTranslation.toggle()
-            } label: {
-                Label(AppLanguage.current == .en ? "KO" : "EN", systemImage: showTranslation ? "chevron.down" : "chevron.right")
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityLabel(L(showTranslation ? "번역 접기" : "번역 펼치기"))
-            if !message.translationFailed {
+    private var translationCode: String {
+        (TextLanguage.code(of: message.translation) ?? (AppLanguage.current == .en ? "ko" : "en")).uppercased()
+    }
+
+    /// 번역 접기·저장·더 보기를 한 줄에 둔다.
+    private var actions: some View {
+        HStack(spacing: 8) {
+            if !message.translation.isEmpty {
                 Button {
-                    store.toggleSaved(message)
+                    showTranslation.toggle()
                 } label: {
-                    Image(systemName: store.isSaved(message) ? "star.fill" : "star")
-                        .foregroundStyle(store.isSaved(message) ? (mine ? Color("Sunny") : Color("Pink")) : secondary)
-                        .frame(width: 44, height: 44)
+                    Label(message.translationFailed ? L("번역") : translationCode,
+                          systemImage: showTranslation ? "chevron.down" : "chevron.right")
+                        .frame(minWidth: 44, minHeight: 44)
                 }
-                .accessibilityLabel(L("표현 저장"))
-                .accessibilityAddTraits(store.isSaved(message) ? .isSelected : [])
-                .sensoryFeedback(.success, trigger: store.isSaved(message)) { _, saved in saved }
+                .accessibilityLabel(L(showTranslation ? "번역 접기" : "번역 펼치기"))
+                if !message.translationFailed {
+                    Button {
+                        store.toggleSaved(message)
+                    } label: {
+                        Image(systemName: store.isSaved(message) ? "star.fill" : "star")
+                            .foregroundStyle(store.isSaved(message) ? (mine ? Color("Sunny") : Color("Pink")) : secondary)
+                            .frame(width: 44, height: 44)
+                    }
+                    .accessibilityLabel(L("표현 저장"))
+                    .accessibilityAddTraits(store.isSaved(message) ? .isSelected : [])
+                    .sensoryFeedback(.success, trigger: store.isSaved(message)) { _, saved in saved }
+                }
+            }
+            if !mine {
+                Menu {
+                    Button(L("복사"), systemImage: "doc.on.doc") { UIPasteboard.general.string = message.text }
+                    Button(L("숨기기"), systemImage: "eye.slash", action: onHide)
+                    Button(L("응답 신고"), systemImage: "exclamationmark.bubble", role: .destructive, action: onReport)
+                } label: {
+                    Image(systemName: "ellipsis")
+                        .frame(width: 44, height: 44)
+                        .contentShape(.rect)
+                }
+                .accessibilityLabel(L("응답 신고 및 더 보기"))
             }
         }
         .buttonStyle(.borderless)
         .font(.subheadline.weight(.semibold))
         .tint(secondary)
         .foregroundStyle(secondary)
-        if showTranslation {
+    }
+
+    @ViewBuilder private var translation: some View {
             if message.translationFailed {
                 Text(L("번역에 실패했어요")).font(.subheadline)
                 Button(L("다시 시도")) { store.translate(message.id, in: personaID) }
@@ -256,6 +266,5 @@ private struct MessageBubble: View {
                     Text(alternative).italic().foregroundStyle(secondary).textSelection(.enabled)
                 }
             }
-        }
     }
 }

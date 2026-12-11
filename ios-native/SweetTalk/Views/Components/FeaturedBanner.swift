@@ -11,7 +11,7 @@ struct FeaturedBanner: View {
                 Image("Duo")
                     .resizable()
                     .scaledToFit()
-                    .frame(width: 112)
+                    .frame(width: 92)
                     .clipShape(.rect(cornerRadius: 16, style: .continuous))
                     .accessibilityHidden(true)
             }

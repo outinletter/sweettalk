@@ -1,4 +1,5 @@
 import Foundation
+import NaturalLanguage
 
 /// 기기 내 전송 제한: 5분에 15개, 하루 200개.
 public struct RateLimiter: Sendable {
@@ -65,5 +66,28 @@ public struct StudyLog: Codable, Equatable, Sendable {
             day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
         }
         return count
+    }
+}
+
+public enum TextLanguage {
+    /// 앱이 다루는 4개 언어 중에서 판별한다: "ko", "en", "ja", "zh".
+    public static func code(of text: String) -> String? {
+        let recognizer = NLLanguageRecognizer()
+        recognizer.languageConstraints = [.korean, .english, .japanese, .simplifiedChinese]
+        recognizer.processString(text)
+        return recognizer.dominantLanguage.map { String($0.rawValue.prefix(2)) }
+    }
+}
+
+public enum PresetCleanup {
+    /// 같은 이름의 친구를 이미 만든 사용자에게 생긴, 대화한 적 없는 기본 친구를 뺀다.
+    /// `names`는 기본 친구 id별 이름(언어별 표기 모두).
+    public static func removingDuplicates(_ personas: [Persona], names: [String: [String]]) -> [Persona] {
+        let own = Set(personas.filter { names[$0.id] == nil }.map(\.name))
+        return personas.filter { persona in
+            guard let variants = names[persona.id], persona.messages.count <= 1,
+                  !persona.messages.contains(where: \.isUser) else { return true }
+            return own.isDisjoint(with: variants)
+        }
     }
 }

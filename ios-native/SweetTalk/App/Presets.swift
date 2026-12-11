@@ -29,6 +29,11 @@ enum Presets {
         ],
     ]
 
+    static let names: [String: [String]] = [
+        "preset-seoyun": ["서윤", "Seoyun"], "preset-minwoo": ["민우", "Minwoo"],
+        "preset-emma": ["Emma"], "preset-david": ["David"],
+    ]
+
     static func isPreset(_ id: String) -> Bool { greetings[id] != nil }
 
     static func greeting(for id: String, language: AppLanguage = AppLanguage.current) -> Message? {

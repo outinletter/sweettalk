@@ -16,6 +16,7 @@ struct HomeView: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .cardRow()
+                    .listRowInsets(EdgeInsets(top: 0, leading: 16, bottom: 6, trailing: 16))
                 if let featured = model.featured(store.personas) {
                     FeaturedBanner(persona: featured) { store.open(featured.id) }.cardRow()
                 }
@@ -44,11 +45,15 @@ struct HomeView: View {
                 }
             }
             .listStyle(.plain)
+            .environment(\.defaultMinListRowHeight, 0)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
             .skyBackground()
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                FilterChips(selection: $model.filter).padding(.vertical, 4)
+                // 아래로 스크롤되는 카드가 칩과 겹쳐 보이지 않도록 배경을 깐다.
+                FilterChips(selection: $model.filter)
+                    .padding(.vertical, 4)
+                    .background(Color("SkyBottom"))
             }
             .navigationTitle("Companions")
             .toolbar {

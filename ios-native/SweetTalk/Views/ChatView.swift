@@ -69,14 +69,12 @@ struct ChatView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button(L("연습"), systemImage: "graduationcap") { showPractice = true }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
                 Menu {
                     Button(L("편집"), systemImage: "person.crop.circle") { showEditor = true }
                     Button(L("대화 내용 전체 삭제"), systemImage: "trash", role: .destructive) { confirmClear = true }
                 } label: {
-                    Label(L("편집"), systemImage: "ellipsis.circle")
+                    // 시스템이 원형 배경을 그리므로 원 없는 기호를 쓴다.
+                    Label(L("더 보기"), systemImage: "ellipsis")
                 }
             }
         }
@@ -121,6 +119,17 @@ struct ChatView: View {
                 Text(notice).font(.footnote).foregroundStyle(.red).frame(maxWidth: .infinity)
             }
             HStack(alignment: .bottom, spacing: 8) {
+                // 연습 문장은 입력창에 채워지므로 입력창 옆에 둔다.
+                Button { showPractice = true } label: {
+                    Image(systemName: "graduationcap.fill")
+                        .font(.system(size: 17))
+                        .frame(width: 40, height: 40)
+                        .background(Color("Surface"), in: .circle)
+                        .frame(width: 44, height: 44)
+                        .contentShape(.rect)
+                }
+                .foregroundStyle(Color("AccentColor"))
+                .accessibilityLabel(L("연습"))
                 TextField("\(name) · \(L("메시지"))", text: $input, axis: .vertical)
                     .lineLimit(1...5)
                     .focused($inputFocused)

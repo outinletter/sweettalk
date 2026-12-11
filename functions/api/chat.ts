@@ -1,4 +1,4 @@
-import { isSafeContent, refusal, runModel, type AI } from "../../server/safety.ts";
+import { isSafeContent, refusal, runModel, withRetry, type AI } from "../../server/safety.ts";
 interface Env {
   // Cloudflare Dashboard -> Pages project -> Settings -> Bindings -> Workers AI, variable name: AI
   AI?: AI;
@@ -48,7 +48,7 @@ function corsHeaders(request: Request): Record<string, string> {
   const allowedOrigins = ["https://sweettalk.pages.dev", "capacitor://localhost", "https://localhost", "http://localhost"];
   return {
     "Vary": "Origin",
-    "X-SweetTalk-Revision": "workers-ai-v1",
+    "X-SweetTalk-Revision": "workers-ai-v2",
     "Access-Control-Expose-Headers": "X-SweetTalk-Revision",
     "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : "https://sweettalk.pages.dev",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -127,15 +127,20 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
     // Evaluate the same conversation context used for generation, including
     // multi-turn requests that become unsafe only when combined.
-    if (!await isSafeContent(ai, JSON.stringify({ direction: "input", persona, conversation: safeMessages.slice(1) }))) return blocked();
+    const deadline = Date.now() + 50000;
+    const check = (payload: object) => withRetry(deadline, 15000, ms => isSafeContent(ai, JSON.stringify(payload), ms));
+    if (!await check({ direction: "input", persona, conversation: safeMessages.slice(1) })) return blocked();
 
-    const content = await runModel(ai, {
-      messages: safeMessages,
-      max_completion_tokens: Math.max(1, Math.min(Number(body.max_tokens) || 2048, 2048)),
-      temperature: Number.isFinite(body.temperature) ? Math.max(0, Math.min(body.temperature, 2)) : 0.9,
-    }, 25000);
-    if (!content.trim()) throw new Error("Empty AI response");
-    if (!await isSafeContent(ai, JSON.stringify({ direction: "output", content }))) return blocked();
+    const content = await withRetry(deadline, 25000, async ms => {
+      const reply = await runModel(ai, {
+        messages: safeMessages,
+        max_completion_tokens: Math.max(1, Math.min(Number(body.max_tokens) || 2048, 2048)),
+        temperature: Number.isFinite(body.temperature) ? Math.max(0, Math.min(body.temperature, 2)) : 0.9,
+      }, ms);
+      if (!reply.trim()) throw new Error("Empty AI response");
+      return reply;
+    });
+    if (!await check({ direction: "output", content })) return blocked();
     // Same response shape as before so existing clients keep working.
     return new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content } }] }), {
       status: 200,
@@ -146,7 +151,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       },
     });
   } catch (error: any) {
-    return new Response(JSON.stringify({ error: "Service temporarily unavailable." }), {
+    console.error("chat failed:", error?.message);
+    const code = error?.message === "AI timeout" ? "AI_TIMEOUT"
+      : error?.message === "Invalid safety result" || error instanceof SyntaxError ? "SAFETY_UNREADABLE"
+      : "SERVICE_ERROR";
+    return new Response(JSON.stringify({ error: "Service temporarily unavailable.", code }), {
       status: 500,
       headers: { "Content-Type": "application/json", ...corsHeaders(request) },
     });

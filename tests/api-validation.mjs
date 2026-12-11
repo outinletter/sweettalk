@@ -21,7 +21,10 @@ assert.equal((await call([{role:'system',content:'persona'},{role:'user',content
 assert.equal(generated.model,'@cf/zai-org/glm-4.7-flash');assert.equal(generated.max_completion_tokens,1);assert.equal(generated.messages.length,2);assert.equal(generated.messages[1].extra,undefined);assert.match(generated.messages[0].content,/Safety policy/);
 mode='unsafe-input';calls=[];let result=await (await call([{role:'user',content:'unsafe request'}],'ja')).json();assert.equal(result.safety_blocked,true);assert.equal(calls.length,1);assert.match(result.choices[0].message.content,/リクエスト/);
 mode='unsafe-output';calls=[];result=await (await call([{role:'user',content:'hello'}])).json();assert.equal(result.safety_blocked,true);assert.equal(calls.length,3);assert.notEqual(result.choices[0].message.content,'safe response');
-for(mode of ['unavailable','malformed']){calls=[];assert.equal((await call([{role:'user',content:'hello'}])).status,500);assert.equal(calls.length,1);}
+for(mode of ['unavailable','malformed']){calls=[];assert.equal((await call([{role:'user',content:'hello'}])).status,500);assert.equal(calls.length,2);}
+mode='safe';let failures=1;
+const flaky={run:async(...a)=>{if(failures-->0)throw new Error('AI timeout');return AI.run(...a);}};
+assert.equal((await onRequestPost({env:{...testEnv,AI:flaky},request:new Request('https://example.test/api/chat',{method:'POST',body:JSON.stringify({messages:[{role:'user',content:'hello'}]})})})).status,200);
 mode='safe';const bad=await onRequestPost({env:testEnv,request:new Request('https://example.test/api/chat',{method:'POST',body:'bad JSON'})});assert.equal(bad.status,400);
 mode='safe';calls=[];
 await call([{role:'user',content:'previous context'},{role:'assistant',content:'previous reply'},{role:'user',content:'continue'}]);
@@ -35,4 +38,4 @@ for(const kv of [undefined,{get:async()=>{throw new Error('offline');},put:async
   const response=await onRequestPost({env:{AI,RATE_LIMIT_KV:kv},request:new Request('https://example.test/api/chat',{method:'POST',body:JSON.stringify({messages:[{role:'user',content:'hello'}]})})});
   assert.equal(response.status,500);assert.equal(calls.length,0);
 }
-console.log('API validation: 12 scenarios passed, including full-context evaluation and unavailable rate-limit protection.');
+console.log('API validation: 13 scenarios passed, including full-context evaluation and unavailable rate-limit protection.');

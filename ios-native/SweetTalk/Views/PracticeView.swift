@@ -3,16 +3,18 @@ import SwiftUI
 struct PracticeView: View {
     @Environment(AppStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    /// 대화 화면은 상황 연습을 메뉴에서 고르므로 여기서는 숨긴다.
+    var showsScenarios = true
     var onUse: (String) -> Void
     @State private var index = 0
     @State private var answer = ""
     @State private var revealed = false
     @State private var completed = 0
 
-    private let scenarios = [
-        "카페에서 음료를 주문하는 대화를 연습하고 싶어요. 먼저 주문을 물어봐 주세요.",
-        "친구에게 주말 약속을 제안하는 대화를 연습하고 싶어요. 제가 먼저 제안할게요.",
-        "이 대화에서 제가 쓴 문장 하나의 자연스러운 교정과 이유를 알려주세요.",
+    static let scenarios: [(title: String, icon: String, text: String)] = [
+        ("카페에서 주문하기", "cup.and.saucer", "카페에서 음료를 주문하는 대화를 연습하고 싶어요. 먼저 주문을 물어봐 주세요."),
+        ("주말 약속 제안하기", "calendar", "친구에게 주말 약속을 제안하는 대화를 연습하고 싶어요. 제가 먼저 제안할게요."),
+        ("내 문장 교정받기", "pencil", "이 대화에서 제가 쓴 문장 하나의 자연스러운 교정과 이유를 알려주세요."),
     ]
 
     var body: some View {
@@ -46,9 +48,11 @@ struct PracticeView: View {
                         Text("\(L("자동 채점이 아닙니다. 원문과 비교하여 확인하세요."))\n\(L("이번 복습 완료")): \(completed)")
                     }
                 }
-                Section(L("상황 연습 시작")) {
-                    ForEach(scenarios, id: \.self) { scenario in
-                        Button(L(scenario)) { use(L(scenario)) }
+                if showsScenarios {
+                    Section(L("상황 연습 시작")) {
+                        ForEach(Self.scenarios, id: \.text) { scenario in
+                            Button(L(scenario.text)) { use(L(scenario.text)) }
+                        }
                     }
                 }
             }

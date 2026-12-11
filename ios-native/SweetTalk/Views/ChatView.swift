@@ -88,7 +88,8 @@ struct ChatView: View {
             }
         }
         .sheet(isPresented: $showPractice) {
-            PracticeView { input = String($0.prefix(500)); inputFocused = true }
+            PracticeView(showsScenarios: false) { input = String($0.prefix(500)); inputFocused = true }
+                .presentationDetents([.medium, .large])
         }
         .sheet(item: $report) { ReportView(text: String($0.text.prefix(2000))) }
         .sensoryFeedback(.impact(weight: .light), trigger: sent)
@@ -120,12 +121,22 @@ struct ChatView: View {
             }
             HStack(alignment: .bottom, spacing: 8) {
                 // 연습 문장은 입력창에 채워지므로 입력창 옆에 둔다.
-                Button { showPractice = true } label: {
+                Menu {
+                    ForEach(PracticeView.scenarios, id: \.text) { scenario in
+                        Button(L(scenario.title), systemImage: scenario.icon) {
+                            input = String(L(scenario.text).prefix(500))
+                            inputFocused = true
+                        }
+                    }
+                    Divider()
+                    Button(L("저장한 표현 복습…"), systemImage: "star") { showPractice = true }
+                } label: {
                     Image(systemName: "text.bubble")
                         .font(.system(size: 22))
                         .frame(width: 44, height: 44)
                         .contentShape(.rect)
                 }
+                .menuOrder(.fixed)
                 .foregroundStyle(Color("AccentColor"))
                 .accessibilityLabel(L("연습"))
                 TextField("\(name) · \(L("메시지"))", text: $input, axis: .vertical)

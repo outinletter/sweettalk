@@ -121,10 +121,8 @@ struct ChatView: View {
             HStack(alignment: .bottom, spacing: 8) {
                 // 연습 문장은 입력창에 채워지므로 입력창 옆에 둔다.
                 Button { showPractice = true } label: {
-                    Image(systemName: "graduationcap.fill")
-                        .font(.system(size: 17))
-                        .frame(width: 40, height: 40)
-                        .background(Color("Surface"), in: .circle)
+                    Image(systemName: "text.bubble")
+                        .font(.system(size: 22))
                         .frame(width: 44, height: 44)
                         .contentShape(.rect)
                 }

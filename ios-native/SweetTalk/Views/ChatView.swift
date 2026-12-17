@@ -37,14 +37,7 @@ struct ChatView: View {
                                           onHide: { hidden.insert(message.id) })
                         }
                     }
-                    if replying {
-                        HStack(spacing: 8) {
-                            ProgressView()
-                            Text(L("답장을 쓰는 중…")).foregroundStyle(.secondary)
-                            Spacer()
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
+                    if replying { TypingBubble() }
                     Color.clear.frame(height: 1).id("bottom")
                 }
                 .padding()
@@ -198,6 +191,35 @@ struct ChatView: View {
 struct ReportTarget: Identifiable {
     let id = UUID()
     var text: String
+}
+
+/// 상대가 입력 중일 때 보이는 말풍선(점 세 개가 차례로 움직인다).
+private struct TypingBubble: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack {
+            TimelineView(.animation(minimumInterval: 0.1, paused: reduceMotion)) { context in
+                let t = context.date.timeIntervalSinceReferenceDate
+                HStack(spacing: 6) {
+                    ForEach(0..<3, id: \.self) { index in
+                        let phase = reduceMotion ? 0.5 : (sin((t - Double(index) * 0.2) * 5) + 1) / 2
+                        Circle()
+                            .fill(Color.secondary)
+                            .frame(width: 8, height: 8)
+                            .opacity(0.35 + 0.65 * phase)
+                            .offset(y: reduceMotion ? 0 : -3 * phase)
+                    }
+                }
+            }
+            .padding(.horizontal, 16)
+            .frame(height: 40)
+            .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 18))
+            Spacer(minLength: 48)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("답장을 쓰는 중…"))
+    }
 }
 
 private struct MessageBubble: View {

@@ -27,6 +27,34 @@ export async function withRetry<T>(deadline: number, timeoutMs: number, step: (t
   }
 }
 
+// Workers AI occasionally stalls for 10-20s on tiny requests or returns an empty answer. Instead of
+// waiting for one slow attempt, start another after `hedgeMs` (or immediately on failure) and take
+// the first success, up to `maxAttempts`. Everything stays within `deadline`.
+export function hedged<T>(deadline: number, timeoutMs: number, hedgeMs: number, maxAttempts: number, step: (timeoutMs: number) => Promise<T>): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    let started = 0, failed = 0, done = false, lastError: unknown = new Error('AI timeout');
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const next = () => {
+      clearTimeout(timer);
+      if (done) return;
+      if (started >= maxAttempts || Date.now() >= deadline) {
+        if (failed >= started) { done = true; reject(lastError); }
+        return;
+      }
+      started++;
+      step(Math.max(1, Math.min(timeoutMs, deadline - Date.now()))).then(value => {
+        if (done) return;
+        done = true; clearTimeout(timer); resolve(value);
+      }, error => {
+        lastError = error; failed++;
+        if (!done) next();
+      });
+      timer = setTimeout(next, hedgeMs);
+    };
+    next();
+  });
+}
+
 // Independent safety evaluation. Unknown, malformed or unavailable results fail closed.
 export async function isSafeContent(ai: AI, content: string, timeoutMs = 15000): Promise<boolean> {
   const answer = await runModel(ai, {

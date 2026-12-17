@@ -129,9 +129,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // multi-turn requests that become unsafe only when combined.
     const deadline = Date.now() + 50000;
     const check = (payload: object) => withRetry(deadline, 15000, ms => isSafeContent(ai, JSON.stringify(payload), ms));
-    if (!await check({ direction: "input", persona, conversation: safeMessages.slice(1) })) return blocked();
-
-    const content = await withRetry(deadline, 25000, async ms => {
+    // The input check and the reply run in parallel to save a full model round trip.
+    // The reply is discarded when the input turns out to be unsafe.
+    const inputCheck = check({ direction: "input", persona, conversation: safeMessages.slice(1) });
+    const generation = withRetry(deadline, 25000, async ms => {
       const reply = await runModel(ai, {
         messages: safeMessages,
         max_completion_tokens: Math.max(1, Math.min(Number(body.max_tokens) || 2048, 2048)),
@@ -140,6 +141,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       if (!reply.trim()) throw new Error("Empty AI response");
       return reply;
     });
+    inputCheck.catch(() => {}); generation.catch(() => {});
+    if (!await inputCheck) return blocked();
+    const content = await generation;
     if (!await check({ direction: "output", content })) return blocked();
     // Same response shape as before so existing clients keep working.
     return new Response(JSON.stringify({ choices: [{ message: { role: "assistant", content } }] }), {

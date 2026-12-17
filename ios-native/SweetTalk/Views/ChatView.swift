@@ -207,6 +207,7 @@ private struct MessageBubble: View {
     var onReport: () -> Void
     var onHide: () -> Void
     @State private var showTranslation = true
+    @State private var confirmDelete = false
 
     private var mine: Bool { message.isUser }
     private var secondary: Color { mine ? .white.opacity(0.85) : .secondary }
@@ -230,6 +231,13 @@ private struct MessageBubble: View {
             .foregroundStyle(mine ? Color.white : Color.primary)
             .background(mine ? Color("Teal") : Color(.secondarySystemGroupedBackground),
                         in: .rect(cornerRadius: 18))
+            .contextMenu {
+                Button(L("복사"), systemImage: "doc.on.doc") { UIPasteboard.general.string = message.text }
+                Button(L("메시지 삭제"), systemImage: "trash", role: .destructive) { confirmDelete = true }
+            }
+            .confirmationDialog(L("이 메시지를 삭제할까요? 되돌릴 수 없어요."), isPresented: $confirmDelete, titleVisibility: .visible) {
+                Button(L("삭제하기"), role: .destructive) { store.deleteMessage(message.id, in: personaID) }
+            }
             if !mine { Spacer(minLength: 48) }
         }
     }
@@ -267,6 +275,7 @@ private struct MessageBubble: View {
                 Menu {
                     Button(L("복사"), systemImage: "doc.on.doc") { UIPasteboard.general.string = message.text }
                     Button(L("숨기기"), systemImage: "eye.slash", action: onHide)
+                    Button(L("메시지 삭제"), systemImage: "trash", role: .destructive) { confirmDelete = true }
                     Button(L("응답 신고"), systemImage: "exclamationmark.bubble", role: .destructive, action: onReport)
                 } label: {
                     Image(systemName: "ellipsis")

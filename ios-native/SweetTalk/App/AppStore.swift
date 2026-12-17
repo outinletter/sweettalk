@@ -191,6 +191,10 @@ final class AppStore {
         update(id) { $0.messages = [] }
     }
 
+    func deleteMessage(_ messageID: UUID, in id: String) {
+        update(id) { $0.messages.removeAll { $0.id == messageID } }
+    }
+
     func isSaved(_ message: Message) -> Bool {
         phrases.contains { $0.text == message.text && $0.translation == message.translation }
     }

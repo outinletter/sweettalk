@@ -2,7 +2,7 @@ import { hedged, isSafeContent, refusal, runModel, type AI } from "../../server/
 interface Env {
   // Cloudflare Dashboard -> Pages project -> Settings -> Bindings -> Workers AI, variable name: AI
   AI?: AI;
-  // Set to "on" in the Pages project variables to re-enable the extra model safety passes (input and output).
+  // The model-based input and output safety passes are on by default; "off" disables them.
   SAFETY_CHECKS?: string;
   // Create and bind this in Cloudflare Dashboard -> Workers & Pages -> KV:
   //   Variable name: RATE_LIMIT_KV
@@ -168,9 +168,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // The reply is discarded when the input turns out to be unsafe.
     const t0 = Date.now();
     const timing: Record<string, number> = {};
-    const checksOn = env.SAFETY_CHECKS === "on";
-    // The safety policy is always part of the generation prompt. The separate model-based input and
-    // output checks cost two extra model calls per reply, so they only run when SAFETY_CHECKS=on.
+    const checksOn = env.SAFETY_CHECKS !== "off";
     const inputCheck = checksOn ? check({ direction: "input", persona, conversation: safeMessages.slice(1) }) : Promise.resolve(true);
     const generation = hedged(deadline, 25000, 7000, 2, async ms => {
       const reply = await runModel(ai, {

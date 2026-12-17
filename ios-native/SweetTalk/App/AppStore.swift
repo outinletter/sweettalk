@@ -53,7 +53,8 @@ final class AppStore {
         usedToday = limiter.used()
         if let data = try? Data(contentsOf: Self.fileURL) {
             if let backup = try? Backup.decode(data) {
-                personas = backup.personas
+                // 이전 실행에서 남은 오류 말풍선은 대화에 쌓이지 않도록 지운다.
+                personas = backup.personas.map { var persona = $0; persona.messages.removeAll { $0.isError == true }; return persona }
                 phrases = backup.phrases
             } else {
                 // 읽지 못한 파일은 덮어쓰지 않고 보관한다.

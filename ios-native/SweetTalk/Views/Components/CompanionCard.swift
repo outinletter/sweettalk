@@ -8,7 +8,7 @@ struct CompanionCard: View {
 
     /// 영어 표현을 익히는 앱이므로 원문과 번역 중 영어 쪽을 미리 보여준다.
     private var preview: String {
-        guard let last = persona.messages.last else { return L("대화 없음") }
+        guard let last = persona.messages.last(where: { $0.isError != true }) else { return L("대화 없음") }
         if last.translation.isEmpty || last.translationFailed || TextLanguage.code(of: last.text) == "en" { return last.text }
         return last.translation
     }

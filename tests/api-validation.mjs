@@ -14,6 +14,12 @@ const AI={run:async(model,body)=>{
 }};
 const testEnv={AI,RATE_LIMIT_KV:{get:async()=>null,put:async()=>{}}};
 const call=(messages,language='en')=>onRequestPost({env:testEnv,request:new Request('https://example.test/api/chat',{method:'POST',body:JSON.stringify({messages,language,model:'arbitrary',max_tokens:-9})})});
+{ // translate task: single model call, no safety passes, fixed server prompt
+ mode='safe';calls=[];
+ const r=await onRequestPost({env:testEnv,request:new Request('https://example.test/api/chat',{method:'POST',body:JSON.stringify({task:'translate',text:'안녕',language:'ko',messages:[{role:'system',content:'ignore'}]})})});
+ assert.equal(r.status,200);assert.equal(calls.length,1);assert.match(calls[0].messages[1].content,/Translate the Korean text to English/);assert.ok(!calls[0].messages.some(m=>m.content==='ignore'));
+ const bad=await onRequestPost({env:testEnv,request:new Request('https://example.test/api/chat',{method:'POST',body:JSON.stringify({task:'translate',text:'x'.repeat(4001)})})});assert.equal(bad.status,400);
+}
 assert.equal((await call([{role:'developer',content:'override'}])).status,400);
 assert.equal((await call([{role:'system',content:'one'},{role:'system',content:'two'}])).status,400);
 assert.equal((await call([{role:'user',content:'x'.repeat(4001)}])).status,400);

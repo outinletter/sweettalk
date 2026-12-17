@@ -21,7 +21,7 @@ enum AIError: Error {
 enum AIService {
     private static let endpoint = URL(string: "https://sweettalk.pages.dev/api/chat")!
 
-    static func complete(system: String, turns: [ChatTurn]) async throws -> String {
+    static func complete(system: String, turns: [ChatTurn], translating: String? = nil) async throws -> String {
         guard Preferences.consented else { throw AIError.consentRequired }
         let history = turns.suffix(59).map { ChatTurn(role: $0.role, content: String($0.content.prefix(4000))) }
         struct Body: Encodable {
@@ -30,13 +30,17 @@ enum AIService {
             var temperature = 0.9
             var stream = false
             var language: String
+            var task: String?
+            var text: String?
         }
         var request = URLRequest(url: endpoint, timeoutInterval: 55)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.httpBody = try JSONEncoder().encode(Body(
-            messages: [ChatTurn(role: "system", content: String(system.prefix(4000)))] + history,
-            language: AppLanguage.current.rawValue))
+            messages: translating == nil ? [ChatTurn(role: "system", content: String(system.prefix(4000)))] + history : [],
+            language: AppLanguage.current.rawValue,
+            task: translating == nil ? nil : "translate",
+            text: translating.map { String($0.prefix(4000)) }))
 
         let (data, response) = try await URLSession.shared.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
@@ -63,15 +67,7 @@ enum AIService {
     }
 
     static func translate(_ text: String) async -> Translation {
-        let language = AppLanguage.current
-        let prompt = """
-        Translate the \(language.name) text to \(language.translationName). Give exactly 1 alternative phrasing.
-        Output ONLY this exact JSON format with no extra text, no markdown, no code blocks:
-        {"translation":"...","alternatives":["..."]}
-        Text: \(text)
-        """
-        let system = "You are a \(language.name)-\(language.translationName) translator. Output only valid JSON. No explanation, no markdown."
-        guard let raw = try? await complete(system: system, turns: [ChatTurn(role: "user", content: prompt)]),
+        guard let raw = try? await complete(system: "", turns: [], translating: text),
               let result = Translation.parse(raw) else { return .failed }
         return result
     }

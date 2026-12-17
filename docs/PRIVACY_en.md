@@ -1,8 +1,8 @@
 SweetTalk Privacy Policy
 
-Effective: December 11, 2026. Contact: outinaddvalue@gmail.com
+Effective: December 17, 2026. Contact: outinaddvalue@gmail.com
 
-No account, ads or tracking. Characters, history, translation cache, entered area, language and reminder settings are stored on your device. The developer does not operate a conversation-history database.
+No account, ads or tracking. Apple processes subscription payments; the app receives no payment details and only checks your subscription status with the App Store (StoreKit). The daily chat count is stored on your device only. Characters, history, translation cache, entered area, language and reminder settings are stored on your device. The developer does not operate a conversation-history database.
 
 With explicit consent, messages, character settings and AI replies are sent to Cloudflare Workers AI for generation, translation and input/output safety checks. Without consent, AI features are unavailable; settings and policies remain accessible. Withdraw consent in settings.
 

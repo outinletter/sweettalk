@@ -37,6 +37,7 @@ struct SettingsView: View {
                     Text(L("선택한 언어로 화면과 대화가 바뀝니다. 글자 크기는 iOS 텍스트 크기 설정을 따릅니다."))
                 }
                 if store.consented {
+                    PlanSection()
                     chatSections
                     dataSection
                 }

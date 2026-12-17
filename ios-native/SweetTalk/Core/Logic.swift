@@ -1,7 +1,7 @@
 import Foundation
 import NaturalLanguage
 
-/// 기기 내 전송 제한: 5분에 15개, 하루 200개.
+/// 기기 내 전송 제한: 5분에 15개, 하루 200개(무료 사용자는 앱에서 하루 10개로 낮춘다).
 public struct RateLimiter: Sendable {
     public enum Result: Equatable { case ok, tooFast, dailyLimit }
     var recent: [Date] = []
@@ -9,12 +9,19 @@ public struct RateLimiter: Sendable {
     public var count: Int
     public init(day: String = "", count: Int = 0) { self.day = day; self.count = count }
 
-    public mutating func register(now: Date = Date()) -> Result {
+    public static let freeDailyCap = 10
+    public static let dailyCap = 200
+
+    public func used(now: Date = Date()) -> Int {
+        day == String(ISO8601DateFormatter().string(from: now).prefix(10)) ? count : 0
+    }
+
+    public mutating func register(now: Date = Date(), cap: Int = RateLimiter.dailyCap) -> Result {
         recent.removeAll { now.timeIntervalSince($0) >= 300 }
         let today = String(ISO8601DateFormatter().string(from: now).prefix(10))
         if day != today { day = today; count = 0 }
         if recent.count >= 15 { return .tooFast }
-        if count >= 200 { return .dailyLimit }
+        if count >= cap { return .dailyLimit }
         recent.append(now); count += 1
         return .ok
     }

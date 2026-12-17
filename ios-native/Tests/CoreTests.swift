@@ -18,6 +18,16 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(limiter.register(now: start.addingTimeInterval(302)), .dailyLimit)
     }
 
+    func testFreeDailyCap() {
+        var limiter = RateLimiter()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        limiter.day = String(ISO8601DateFormatter().string(from: start).prefix(10)); limiter.count = 10
+        XCTAssertEqual(limiter.register(now: start, cap: RateLimiter.freeDailyCap), .dailyLimit)
+        XCTAssertEqual(limiter.register(now: start), .ok)
+        XCTAssertEqual(limiter.used(now: start), 11)
+        XCTAssertEqual(limiter.used(now: start.addingTimeInterval(86400 * 2)), 0)
+    }
+
     func testBackupCompatibility() throws {
         let web = #"{"version":2,"personas":[{"id":"1","gender":"여자친구","name":"지수","age":"24","personality":"츤데레","tone":"반말로 편하게","interest":"독서·영화","messages":[{"role":"ai","text":"안녕","translation":"Hi","alternatives":[]}]}],"phrases":[]}"#
         XCTAssertEqual(try Backup.decode(Data(web.utf8)).personas.first?.messages.first?.translation, "Hi")

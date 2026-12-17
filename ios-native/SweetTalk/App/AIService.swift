@@ -3,7 +3,7 @@ import Foundation
 struct ChatTurn: Codable { var role: String; var content: String }
 
 enum AIError: Error {
-    case consentRequired, server(String, Int)
+    case consentRequired, server(String, Int, String?)
 
     static func message(for error: Error) -> String {
         if let url = error as? URLError {
@@ -13,7 +13,7 @@ enum AIError: Error {
             default: break
             }
         }
-        if case let AIError.server(reason, status) = error { return "\(L(reason)) (HTTP \(status))" }
+        if case let AIError.server(reason, status, code) = error { return "\(L(reason)) (HTTP \(status)\(code.map { " · \($0)" } ?? ""))" }
         return L("연결에 실패했어요. 잠시 후 다시 시도해주세요")
     }
 }
@@ -41,8 +41,9 @@ enum AIService {
         let (data, response) = try await URLSession.shared.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         guard status == 200 else {
-            struct Failure: Decodable { var error: String? }
-            let detail = (try? JSONDecoder().decode(Failure.self, from: data))?.error
+            struct Failure: Decodable { var error: String?; var code: String? }
+            let failure = try? JSONDecoder().decode(Failure.self, from: data)
+            let detail = failure?.error
             let reason = switch (status, detail) {
             case (400, "Message too long."): "대화 내용이 서버 길이 제한을 초과했어요"
             case (400, "Invalid messages payload."): "대화 목록 형식이 올바르지 않아요"
@@ -51,7 +52,7 @@ enum AIService {
             case (401, _), (403, _): "서버 API 인증에 실패했어요"
             default: "서버가 답변을 처리하지 못했어요"
             }
-            throw AIError.server(reason, status)
+            throw AIError.server(reason, status, failure?.code)
         }
         struct Reply: Decodable {
             struct Choice: Decodable { struct Body: Decodable { var content: String? }; var message: Body }

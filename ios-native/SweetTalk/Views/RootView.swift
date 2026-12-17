@@ -26,6 +26,7 @@ struct RootView: View {
         } message: {
             Text(L("대화를 저장하거나 불러오지 못했어요. 기기 저장 공간을 확인하고 백업 파일을 내보내 주세요."))
         }
+        .sheet(isPresented: $store.showPaywall) { PaywallView() }
         .onAppear {
             store.addPresetsIfNeeded()
             store.refreshGreetings()

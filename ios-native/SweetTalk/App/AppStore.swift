@@ -30,6 +30,10 @@ final class AppStore {
     var replying: Set<String> = []
     var isOnline = true
     var storageError = false
+    var showPaywall = false
+    let subscription = Subscription()
+    /// 오늘 보낸 메시지 수(무료 한도 표시용).
+    var usedToday = 0
 
     @ObservationIgnored private var translationCache: [String: Translation] = [:]
     @ObservationIgnored private var limiter: RateLimiter
@@ -46,6 +50,7 @@ final class AppStore {
     init() {
         limiter = RateLimiter(day: UserDefaults.standard.string(forKey: "dailyDay") ?? "",
                               count: UserDefaults.standard.integer(forKey: "dailyCount"))
+        usedToday = limiter.used()
         if let data = try? Data(contentsOf: Self.fileURL) {
             if let backup = try? Backup.decode(data) {
                 personas = backup.personas
@@ -216,12 +221,15 @@ final class AppStore {
     /// 전송할 수 없으면 이유를 돌려준다.
     func send(_ text: String, to id: String) -> String? {
         guard !replying.contains(id), let persona = persona(id) else { return nil }
-        let result = limiter.register()
+        let result = limiter.register(cap: subscription.isPremium ? RateLimiter.dailyCap : RateLimiter.freeDailyCap)
+        usedToday = limiter.used()
         UserDefaults.standard.set(limiter.day, forKey: "dailyDay")
         UserDefaults.standard.set(limiter.count, forKey: "dailyCount")
         switch result {
         case .tooFast: return L("메시지를 너무 빠르게 보내고 있어요. 잠시 후 다시 시도해주세요.")
-        case .dailyLimit: return L("오늘의 대화 한도에 도달했어요. 내일 다시 이용해주세요.")
+        case .dailyLimit:
+            if !subscription.isPremium { showPaywall = true; return L("오늘의 무료 대화 10회를 모두 사용했어요.") }
+            return L("오늘의 대화 한도에 도달했어요. 내일 다시 이용해주세요.")
         case .ok: break
         }
         let message = Message(role: "user", text: String(text.prefix(500)))

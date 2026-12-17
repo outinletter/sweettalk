@@ -11,6 +11,7 @@
 - 운영 서버는 Workers AI `workers-ai-v2`(재시도). 모델은 `glm-4.7-flash`.
 
 ## 다음 할 일
+- [ ] ASC 구독 상품(그룹 22717743, 상품 6848548176 `com.addvalue.sweettalk.yearly`, 1년 0.99 USD 175개 지역, 4개 언어 현지화)은 생성됨. 남은 것: 심사용 스크린샷(구독 화면), 빌드 3 업로드·샌드박스 구매 확인(`ios-native/SweetTalk/App/Subscription.swift`). 약관·처리방침에 구독 내용 추가 검토(`docs/`, `SweetTalk/Legal/`)
 - [ ] 모델 교체 여부: 한국어는 `gemma-4-26b-a4b-it`가 가장 나으나 느림(15~45초), 속도 재측정 필요 (`server/safety.ts`)
 - [ ] 메시지당 서버 요청 3건(답변+번역 2) 줄이기 (`ios-native/SweetTalk/App/AppStore.swift`)
 - [ ] 기기에서 홈·탭·필터·채팅·학습 시간·언어 전환 확인 (`ios-native/SweetTalk/Views/`)
@@ -27,6 +28,9 @@
 - 약관·처리방침은 `docs/*_<lang>.md`를 `SweetTalk/Legal/*.txt`로 복사해 번들함(수정 시 함께 갱신).
 
 ## 최근 세션 로그
+- 2026-12-17 — ASC 구독 그룹·상품 생성(가격·현지화), 운영 API 3회 시험 모두 200 / 채팅 간헐 HTTP 500 원인(서버 로그) 미확인
+- 2026-12-17 — 무료 하루 10회 제한·StoreKit 연 구독 코드·페이월 추가, 빌드 3, 빌드·테스트 통과 / ASC 상품 생성·기기 확인 필요
+- 2026-12-17 — ASC 앱 레코드 생성(SweetTalk, SKU sweettalk-ios-1), 1.0(2) TestFlight 업로드 성공 / 무료 하루 10회 제한·연 구독 0.99(StoreKit, ASC 상품 생성) 구현 필요
 - 2026-12-11 — 채팅 키보드 닫기 버튼 추가, 설치함 / 화면 확인 필요
 - 2026-12-11 — 연습 버튼을 팝업 메뉴로 변경, 설치함 / 화면 확인 필요
 - 2026-12-11 — 연습 버튼 아이콘을 `text.bubble`로 교체, 설치함 / 화면 확인 필요
